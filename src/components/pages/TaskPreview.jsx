@@ -1,6 +1,6 @@
 import React from "react";
 import { Trash2, Pin } from "lucide-react";
-export const TaskPreview = ({ task, onDelete, setTaskEditor }) => {
+export const TaskPreview = ({ task, onDelete, setTaskEditor, onTogglePin }) => {
   return (
     <div
       onClick={() => setTaskEditor(task)}
@@ -20,8 +20,14 @@ export const TaskPreview = ({ task, onDelete, setTaskEditor }) => {
           >
             <Trash2 size={18} />
           </button>
-          <button className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors">
-            <Pin size={18} />
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onTogglePin(task.id);
+            }}
+            className="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors"
+          >
+            <Pin className={task.isPinned ? "fill-current" : ""} size={18} />
           </button>
         </div>
       </div>

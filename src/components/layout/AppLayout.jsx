@@ -4,7 +4,7 @@ import { SideBar } from "./SideBar";
 import TaskCard from "../TaskCard/TaskCard";
 import { TasksContainer } from "../pages/TasksContainer";
 import { File, Search } from "lucide-react";
-import { EmptyState } from "../ui/EmptyState ";
+import { EmptyState } from "../ui/EmptyState";
 
 export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const [tasks, setTasks] = useState([]);
@@ -14,7 +14,6 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const handleCreate = () => {
     setTaskEditor("create");
   };
-
   const handleSaveNewTask = (newTask) => {
     setTasks((prev) => [...prev, newTask]);
     setTaskEditor(null);
@@ -24,8 +23,14 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   };
   const handleUpdate = (updated) => {
     setTasks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
-
     setTaskEditor(null);
+  };
+  const handleTogglePin = (id) => {
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.id === id ? { ...task, isPinned: !task.isPinned } : task,
+      ),
+    );
   };
   // * Search & Filter  logics * //
   const search = searchTerm.trim().toLowerCase();
@@ -36,6 +41,9 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
       task.description.toLowerCase().includes(search)
     );
   });
+  const sortedTasks = [...filteredTasks].sort(
+    (a, b) => Number(b.isPinned) - Number(a.isPinned),
+  );
 
   const hasNoResults = isSearching && filteredTasks.length === 0;
 
@@ -44,14 +52,10 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
       <Header
         isLightMode={isLightMode}
         setIsLightMode={setIsLightMode}
-        // isOpen={isOpen}
-        // setIsOpen={setIsOpen}
         handleCreate={handleCreate}
-        //setTaskEditor={setTaskEditor}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
       />
-
       {tasks.length === 0 && (
         <EmptyState
           icon={File}
@@ -59,7 +63,6 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
           message={"Create your first notes to get started"}
         />
       )}
-
       {hasNoResults && (
         <EmptyState
           icon={Search}
@@ -69,12 +72,11 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
       )}
       {!hasNoResults && tasks.length > 0 && (
         <TasksContainer
-          tasks={isSearching ? filteredTasks : tasks}
+          tasks={sortedTasks}
           setTasks={setTasks}
           onDelete={handleDelete}
           setTaskEditor={setTaskEditor}
-          //setIsOpen={setIsOpen}
-          //  setSelectedTask={setSelectedTask}
+          onTogglePin={handleTogglePin}
         />
       )}
       {taskEditor && (

@@ -3,7 +3,12 @@ import { useState } from "react";
 import { TaskPreview } from "./TaskPreview";
 import DeleteTaskModal from "../ui/DeleteTaskModal";
 
-export const TasksContainer = ({ tasks, setTasks, setTaskEditor }) => {
+export const TasksContainer = ({
+  tasks,
+  setTasks,
+  setTaskEditor,
+  onTogglePin,
+}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
 
@@ -30,6 +35,7 @@ export const TasksContainer = ({ tasks, setTasks, setTaskEditor }) => {
           task={task}
           onDelete={() => openDeleteModal(task.id)}
           setTaskEditor={setTaskEditor}
+          onTogglePin={onTogglePin}
         />
       ))}
     </div>
