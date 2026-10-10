@@ -4,6 +4,7 @@ import { Paperclip, User, Tag, Calendar, XIcon } from "lucide-react";
 export default function TaskCard({ onClose, setTaskData, task }) {
   const [title, setTitle] = useState(task?.title || "");
   const [description, setDescription] = useState(task?.description || "");
+  const [isAssignOpen, setIsAssignOpen] = useState(false);
 
   const handleSubmit = () => {
     if (!description.trim()) return;
@@ -21,6 +22,7 @@ export default function TaskCard({ onClose, setTaskData, task }) {
         id: crypto.randomUUID(),
         title: title.trim(),
         description: description.trim(),
+        isPinned: false,
       });
     }
 
@@ -56,11 +58,21 @@ export default function TaskCard({ onClose, setTaskData, task }) {
 
       {/* Action buttons */}
       <div className="flex gap-3 mb-6">
-        <button className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition">
+        <button
+          type="button"
+          onClick={() => setIsAssignOpen((prev) => !prev)}
+          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
+        >
           <User size={16} />
           Assign
         </button>
-
+        {isAssignOpen && (
+          <div>
+            <button type="button">Nasrin</button>
+            <button type="button">Alex</button>
+            <button type="button">Sam</button>
+          </div>
+        )}
         <button className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition">
           <Tag size={16} />
           Label
