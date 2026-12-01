@@ -8,6 +8,7 @@ export const TasksContainer = ({
   setTasks,
   setTaskEditor,
   onTogglePin,
+  onUpdateStatus,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
@@ -36,6 +37,7 @@ export const TasksContainer = ({
           onDelete={() => openDeleteModal(task.id)}
           setTaskEditor={setTaskEditor}
           onTogglePin={onTogglePin}
+          onUpdateStatus={onUpdateStatus}
         />
       ))}
     </div>

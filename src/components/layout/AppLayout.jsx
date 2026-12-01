@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { SideBar } from "./SideBar";
 import TaskCard from "../TaskCard/TaskCard";
@@ -7,9 +7,26 @@ import { File, Search } from "lucide-react";
 import { EmptyState } from "../ui/EmptyState";
 
 export const AppLayout = ({ isLightMode, setIsLightMode }) => {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    try {
+      const savedTasks = localStorage.getItem("notion-lite-tasks");
+
+      return savedTasks ? JSON.parse(savedTasks) : [];
+    } catch (error) {
+      console.error("Could not load tasks:", error);
+      return [];
+    }
+  });
   const [searchTerm, setSearchTerm] = useState("");
   const [taskEditor, setTaskEditor] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("notion-lite-tasks", JSON.stringify(tasks));
+    } catch (error) {
+      console.error("Could not save tasks:", error);
+    }
+  }, [tasks]);
 
   const handleCreate = () => {
     setTaskEditor("create");
@@ -30,6 +47,11 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
       prev.map((task) =>
         task.id === id ? { ...task, isPinned: !task.isPinned } : task,
       ),
+    );
+  };
+  const handleUpdateStatus = (id, status) => {
+    setTasks((prev) =>
+      prev.map((task) => (task.id === id ? { ...task, status } : task)),
     );
   };
   // * Search & Filter  logics * //
@@ -77,6 +99,7 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
           onDelete={handleDelete}
           setTaskEditor={setTaskEditor}
           onTogglePin={handleTogglePin}
+          onUpdateStatus={handleUpdateStatus}
         />
       )}
       {taskEditor && (
