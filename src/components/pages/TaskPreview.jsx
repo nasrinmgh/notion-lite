@@ -72,7 +72,10 @@ export const TaskPreview = ({
 
   return (
     <div
-      onClick={() => setTaskEditor(task)}
+      onClick={() => {
+        setIsStatusOpen(false);
+        setTaskEditor(task);
+      }}
       className="group w-full max-w-sm bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all duration-200"
     >
       <div className="flex items-start justify-between mb-2">
@@ -115,7 +118,10 @@ export const TaskPreview = ({
 
       {/* Labels */}
       {task.labels?.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-3">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="flex flex-wrap gap-2 mt-3"
+        >
           {task.labels.map((label) => (
             <span
               key={label}
@@ -171,6 +177,7 @@ export const TaskPreview = ({
       {/* Due Date */}
       {task.dueDate && task.status !== "completed" && (
         <div
+          onClick={(e) => e.stopPropagation()}
           className={`flex items-center gap-1.5 mt-3 text-xs font-medium ${
             deadlineStatus === "overdue"
               ? "text-red-400"

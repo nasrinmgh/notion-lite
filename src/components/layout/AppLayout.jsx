@@ -5,6 +5,7 @@ import TaskCard from "../TaskCard/TaskCard";
 import { TasksContainer } from "../pages/TasksContainer";
 import { File, Search } from "lucide-react";
 import { EmptyState } from "../ui/EmptyState";
+import { LabelsPage } from "../pages/LabelsPage";
 
 export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const [tasks, setTasks] = useState(() => {
@@ -19,7 +20,23 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   });
   const [searchTerm, setSearchTerm] = useState("");
   const [taskEditor, setTaskEditor] = useState(null);
+  const [activePage, setActivePage] = useState("notes");
+  const [labels, setLabels] = useState(() => {
+    try {
+      const savedLabels = localStorage.getItem("notion-lite-labels");
+      return savedLabels
+        ? JSON.parse(savedLabels)
+        : ["Work", "Home", "School", "Fun"];
+    } catch (error) {
+      console.error("Could not load labels:", error);
+      return ["Work", "Home", "School", "Fun"];
+    }
+  });
 
+  useEffect(() => {
+    localStorage.setItem("notion-lite-labels", JSON.stringify(labels));
+  }, [labels]);
+  // TO SAVE TASKS IN LOCAL STORAGE
   useEffect(() => {
     try {
       localStorage.setItem("notion-lite-tasks", JSON.stringify(tasks));
@@ -27,6 +44,58 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
       console.error("Could not save tasks:", error);
     }
   }, [tasks]);
+
+  const handleAddLabel = (newLabel) => {
+    const trimmedLabel = newLabel.trim();
+
+    if (!trimmedLabel) return;
+
+    const alreadyExists = labels.some(
+      (label) => label.toLowerCase() === trimmedLabel.toLowerCase(),
+    );
+
+    if (alreadyExists) return;
+
+    setLabels((prev) => [...prev, trimmedLabel]);
+  };
+
+  const handleRenameLabel = (oldLabel, newLabel) => {
+    const trimmedLabel = newLabel.trim();
+
+    if (!trimmedLabel) return;
+
+    const alreadyExists = labels.some(
+      (label) =>
+        label.toLowerCase() === trimmedLabel.toLowerCase() &&
+        label !== oldLabel,
+    );
+
+    if (alreadyExists) return;
+
+    setLabels((prev) =>
+      prev.map((label) => (label === oldLabel ? trimmedLabel : label)),
+    );
+
+    setTasks((prev) =>
+      prev.map((task) => ({
+        ...task,
+        labels: (task.labels ?? []).map((label) =>
+          label === oldLabel ? trimmedLabel : label,
+        ),
+      })),
+    );
+  };
+
+  const handleDeleteLabel = (labelToDelete) => {
+    setLabels((prev) => prev.filter((label) => label !== labelToDelete));
+
+    setTasks((prev) =>
+      prev.map((task) => ({
+        ...task,
+        labels: (task.labels ?? []).filter((label) => label !== labelToDelete),
+      })),
+    );
+  };
 
   const handleCreate = () => {
     setTaskEditor("create");
@@ -71,36 +140,57 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
 
   return (
     <div className=" flex flex-col items-center justify-center gap-6">
-      <Header
-        isLightMode={isLightMode}
-        setIsLightMode={setIsLightMode}
-        handleCreate={handleCreate}
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-      />
-      {tasks.length === 0 && (
-        <EmptyState
-          icon={File}
-          title={"No Notes Yet"}
-          message={"Create your first notes to get started"}
+      {activePage === "notes" && (
+        <>
+          <Header
+            handleCreate={handleCreate}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+          />
+          {tasks.length === 0 && (
+            <EmptyState
+              icon={File}
+              title="No Notes Yet"
+              message="Create your first notes to get started"
+            />
+          )}
+
+          {hasNoResults && (
+            <EmptyState
+              icon={Search}
+              title="No Notes Found"
+              message="Try a different search item"
+            />
+          )}
+
+          {!hasNoResults && tasks.length > 0 && (
+            <TasksContainer
+              tasks={sortedTasks}
+              setTasks={setTasks}
+              onDelete={handleDelete}
+              setTaskEditor={setTaskEditor}
+              onTogglePin={handleTogglePin}
+              onUpdateStatus={handleUpdateStatus}
+            />
+          )}
+        </>
+      )}
+
+      {activePage === "labels" && (
+        <LabelsPage
+          labels={labels}
+          onAddLabel={handleAddLabel}
+          onRenameLabel={handleRenameLabel}
+          onDeleteLabel={handleDeleteLabel}
         />
       )}
-      {hasNoResults && (
-        <EmptyState
-          icon={Search}
-          title={"No Notes Found"}
-          message={"Try a different search item"}
-        />
-      )}
-      {!hasNoResults && tasks.length > 0 && (
-        <TasksContainer
-          tasks={sortedTasks}
-          setTasks={setTasks}
-          onDelete={handleDelete}
-          setTaskEditor={setTaskEditor}
-          onTogglePin={handleTogglePin}
-          onUpdateStatus={handleUpdateStatus}
-        />
+      {activePage === "productivity" && (
+        <div className="w-full max-w-xl p-6">
+          <h2 className="text-2xl font-bold">Your Productivity</h2>
+          <p className="text-slate-500 mt-2">
+            Your task statistics and productivity chart will appear here.
+          </p>
+        </div>
       )}
       {taskEditor && (
         <div className="fixed inset-0 flex items-center justify-center">
@@ -110,10 +200,20 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
             setTaskData={
               taskEditor === "create" ? handleSaveNewTask : handleUpdate
             }
+            labels={labels}
           />
         </div>
       )}
-      <SideBar />
+      <SideBar
+        isLightMode={isLightMode}
+        setIsLightMode={setIsLightMode}
+        activePage={activePage}
+        onNavigate={setActivePage}
+        labels={labels}
+        onAddLabel={handleAddLabel}
+        onRenameLabel={handleRenameLabel}
+        onDeleteLabel={handleDeleteLabel}
+      />
     </div>
   );
 };

@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { Paperclip, User, Tag, Calendar, XIcon } from "lucide-react";
 
-export default function TaskCard({ onClose, setTaskData, task }) {
+export default function TaskCard({ onClose, setTaskData, task, labels }) {
   const [title, setTitle] = useState(task?.title || "");
   const [description, setDescription] = useState(task?.description || "");
-  const [isAssignOpen, setIsAssignOpen] = useState(false);
+  // const [isAssignOpen, setIsAssignOpen] = useState(false);
   const [selectedLabels, setSelectedLabels] = useState(task?.labels || []);
-  const [isLabelOpen, setIsLabelOpen] = useState(false);
+  //  const [isLabelOpen, setIsLabelOpen] = useState(false);
   const [dueDate, setDueDate] = useState(task?.dueDate || "");
-  const [isDateOpen, setIsDateOpen] = useState(false);
+  // const [isDateOpen, setIsDateOpen] = useState(false);
+  const [activeModule, setActiveModule] = useState(null);
 
-  const labels = ["Work", "Home", "School", "Fun"];
+  const toggleModule = (module) => {
+    setActiveModule((prev) => (prev === module ? null : module));
+  };
 
   const handleSubmit = () => {
     if (!description.trim()) return;
@@ -76,35 +79,48 @@ export default function TaskCard({ onClose, setTaskData, task }) {
         className="w-full bg-transparent placeholder-slate-500 outline-none resize-none mb-6"
       />
       {/* Action buttons */}
+
+      {/* Action buttons */}
       <div className="flex gap-3 mb-6">
-        <button
-          type="button"
-          onClick={() => setIsAssignOpen((prev) => !prev)}
-          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
-        >
-          <User size={16} />
-          Assign
-        </button>
-        {isAssignOpen && (
-          <div>
-            <button type="button">Nasrin</button>
-            <button type="button">Alex</button>
-            <button type="button">Sam</button>
-          </div>
-        )}
+        {/* Assign */}
         <div className="relative">
           <button
             type="button"
-            onClick={() => setIsLabelOpen((prev) => !prev)}
+            onClick={() => toggleModule("assign")}
+            className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
+          >
+            <User size={16} />
+            Assign
+          </button>
+
+          {activeModule === "assign" && (
+            <div className="absolute bottom-full left-0 mb-2 w-40 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-2 z-50">
+              <button type="button" onClick={() => setActiveModule(null)}>
+                Nasrin
+              </button>
+              <button type="button" onClick={() => setActiveModule(null)}>
+                Alex
+              </button>
+              <button type="button" onClick={() => setActiveModule(null)}>
+                Sam
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Label */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => toggleModule("label")}
             className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
           >
             <Tag size={16} />
             Label
           </button>
 
-          {isLabelOpen && (
+          {activeModule === "label" && (
             <div className="absolute bottom-full left-0 mb-2 w-40 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-2 z-50">
-              {" "}
               {labels.map((label) => (
                 <button
                   key={label}
@@ -122,18 +138,19 @@ export default function TaskCard({ onClose, setTaskData, task }) {
             </div>
           )}
         </div>
-        {/* Date Picker */}
+
+        {/* Due date */}
         <div className="relative">
           <button
             type="button"
-            onClick={() => setIsDateOpen((prev) => !prev)}
+            onClick={() => toggleModule("date")}
             className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
           >
             <Calendar size={16} />
             Due date
           </button>
 
-          {isDateOpen && (
+          {activeModule === "date" && (
             <div className="absolute bottom-full left-0 mb-2 w-64 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-3 z-50">
               <label className="block text-sm text-slate-300 mb-2">
                 Select a deadline
@@ -159,6 +176,7 @@ export default function TaskCard({ onClose, setTaskData, task }) {
           )}
         </div>
       </div>
+
       {/* Bottom row */}
       <div className="flex items-center justify-between border-t border-slate-800 pt-4">
         <button className="flex items-center gap-2 text-slate-400 hover:text-slate-200 transition text-sm">
