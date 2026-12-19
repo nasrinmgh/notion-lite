@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Paperclip, User, Tag, Calendar, XIcon } from "lucide-react";
+import { DatePicker } from "./DatePicker";
 
 export default function TaskCard({ onClose, setTaskData, task, labels }) {
   const [title, setTitle] = useState(task?.title || "");
@@ -163,27 +164,9 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
           </button>
 
           {activeModule === "date" && (
-            <div className="absolute bottom-full left-0 mb-2 w-64 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-3 z-50">
-              <label className="block text-sm text-slate-300 mb-2">
-                Select a deadline
-              </label>
-
-              <input
-                type="date"
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-                className="w-full bg-slate-900 text-slate-200 border border-slate-700 rounded-lg p-2 outline-none"
-              />
-
-              {dueDate && (
-                <button
-                  type="button"
-                  onClick={() => setDueDate("")}
-                  className="text-xs text-red-400 hover:text-red-300 mt-3"
-                >
-                  Remove deadline
-                </button>
-              )}
+            <div className="absolute bottom-full left-0 mb-2 w-72 max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:translate-x-0 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-3 z-50">
+              {" "}
+              <DatePicker dueDate={dueDate} setDueDate={setDueDate} />
             </div>
           )}
         </div>

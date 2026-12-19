@@ -21,6 +21,11 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
     }
   });
   const [searchTerm, setSearchTerm] = useState("");
+  const [filters, setFilters] = useState({
+    label: "all",
+    status: "all",
+    dueDate: "all",
+  });
   const [taskEditor, setTaskEditor] = useState(null);
   const [activePage, setActivePage] = useState("notes");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -127,19 +132,70 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
     );
   };
   // * Search & Filter  logics * //
+  // Search & Filter logic
+
+  const today = new Date();
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
   const search = searchTerm.trim().toLowerCase();
-  const isSearching = search.length > 0;
+
   const filteredTasks = tasks.filter((task) => {
-    return (
-      task.title.toLowerCase().includes(search) ||
-      task.description.toLowerCase().includes(search)
-    );
+    // Search
+    const matchesSearch =
+      (task.title ?? "").toLowerCase().includes(search) ||
+      (task.description ?? "").toLowerCase().includes(search);
+
+    // Label
+    const matchesLabel =
+      filters.label === "all" || (task.labels ?? []).includes(filters.label);
+
+    // Status: tasks without a status are treated as "todo"
+    const taskStatus = task.status || "todo";
+    const matchesStatus =
+      filters.status === "all" || taskStatus === filters.status;
+
+    // Due date
+    const dueDate = task.dueDate;
+    let matchesDueDate = true;
+
+    if (filters.dueDate === "overdue") {
+      matchesDueDate = Boolean(dueDate) && dueDate < todayDate;
+    } else if (filters.dueDate === "today") {
+      matchesDueDate = dueDate === todayDate;
+    } else if (filters.dueDate === "upcoming") {
+      matchesDueDate = Boolean(dueDate) && dueDate > todayDate;
+    } else if (filters.dueDate === "none") {
+      matchesDueDate = !dueDate;
+    }
+
+    return matchesSearch && matchesLabel && matchesStatus && matchesDueDate;
   });
+
+  // Keep pinned tasks at the top
   const sortedTasks = [...filteredTasks].sort(
     (a, b) => Number(b.isPinned) - Number(a.isPinned),
   );
 
-  const hasNoResults = isSearching && filteredTasks.length === 0;
+  const hasActiveFilters =
+    search.length > 0 ||
+    filters.label !== "all" ||
+    filters.status !== "all" ||
+    filters.dueDate !== "all";
+
+  const hasNoResults = tasks.length > 0 && filteredTasks.length === 0;
+
+  const handleResetFilters = () => {
+    setSearchTerm("");
+    setFilters({
+      label: "all",
+      status: "all",
+      dueDate: "all",
+    });
+  };
 
   return (
     <div className="w-full min-h-screen flex flex-col items-center gap-6 px-4 pb-8">
@@ -163,6 +219,11 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
             handleCreate={handleCreate}
             searchTerm={searchTerm}
             setSearchTerm={setSearchTerm}
+            labels={labels}
+            filters={filters}
+            setFilters={setFilters}
+            onResetFilters={handleResetFilters}
+            hasActiveFilters={hasActiveFilters}
           />
           {tasks.length === 0 && (
             <EmptyState
@@ -175,12 +236,11 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
           {hasNoResults && (
             <EmptyState
               icon={Search}
-              title="No Notes Found"
-              message="Try a different search item"
+              title="No Matching Notes"
+              message="Try changing your search or filters."
             />
           )}
-
-          {!hasNoResults && tasks.length > 0 && (
+          {tasks.length > 0 && filteredTasks.length > 0 && (
             <TasksContainer
               tasks={sortedTasks}
               setTasks={setTasks}
