@@ -6,6 +6,8 @@ import { TasksContainer } from "../pages/TasksContainer";
 import { File, Search } from "lucide-react";
 import { EmptyState } from "../ui/EmptyState";
 import { LabelsPage } from "../pages/LabelsPage";
+import { ProductivityPage } from "../pages/ProductivityPage";
+import { Menu } from "lucide-react";
 
 export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const [tasks, setTasks] = useState(() => {
@@ -21,6 +23,7 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [taskEditor, setTaskEditor] = useState(null);
   const [activePage, setActivePage] = useState("notes");
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [labels, setLabels] = useState(() => {
     try {
       const savedLabels = localStorage.getItem("notion-lite-labels");
@@ -139,7 +142,21 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const hasNoResults = isSearching && filteredTasks.length === 0;
 
   return (
-    <div className=" flex flex-col items-center justify-center gap-6">
+    <div className="w-full min-h-screen flex flex-col items-center gap-6 px-4 pb-8">
+      <div className="w-full max-w-6xl flex flex-col gap-6">
+        <div className="w-full flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsDrawerOpen(true)}
+            className="btn btn-ghost btn-square shrink-0"
+            aria-label="Open sidebar"
+          >
+            <Menu size={24} />
+          </button>
+
+          <span className="text-lg font-bold">Notion Lite</span>
+        </div>
+      </div>
       {activePage === "notes" && (
         <>
           <Header
@@ -184,16 +201,12 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
           onDeleteLabel={handleDeleteLabel}
         />
       )}
-      {activePage === "productivity" && (
-        <div className="w-full max-w-xl p-6">
-          <h2 className="text-2xl font-bold">Your Productivity</h2>
-          <p className="text-slate-500 mt-2">
-            Your task statistics and productivity chart will appear here.
-          </p>
-        </div>
-      )}
+      {activePage === "productivity" && <ProductivityPage tasks={tasks} />}
       {taskEditor && (
-        <div className="fixed inset-0 flex items-center justify-center">
+        <div
+          className="fixed inset-0 flex items-center justify-center overflow-y-auto
+          p-4"
+        >
           <TaskCard
             task={taskEditor === "create" ? null : taskEditor}
             onClose={() => setTaskEditor(null)}
@@ -209,10 +222,8 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
         setIsLightMode={setIsLightMode}
         activePage={activePage}
         onNavigate={setActivePage}
-        labels={labels}
-        onAddLabel={handleAddLabel}
-        onRenameLabel={handleRenameLabel}
-        onDeleteLabel={handleDeleteLabel}
+        isDrawerOpen={isDrawerOpen}
+        setIsDrawerOpen={setIsDrawerOpen}
       />
     </div>
   );

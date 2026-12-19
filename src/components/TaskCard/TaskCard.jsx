@@ -53,7 +53,20 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
   };
 
   return (
-    <div className="w-[90vw] max-w-sm bg-slate-900 border border-slate-800 rounded-3xl shadow-xl p-5 text-slate-300">
+    <div
+      className="
+  w-[calc(100%-2rem)]
+  max-w-lg
+  max-h-[calc(100dvh-2rem)]
+  overflow-y-auto
+  bg-slate-900
+  border border-slate-800
+  rounded-2xl
+  shadow-xl
+  p-4 sm:p-5
+  text-slate-300
+"
+    >
       {/* Title */}
       <div className="flex flex-row items-baseline justify-around">
         <input
@@ -78,10 +91,9 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
         rows={3}
         className="w-full bg-transparent placeholder-slate-500 outline-none resize-none mb-6"
       />
-      {/* Action buttons */}
 
       {/* Action buttons */}
-      <div className="flex gap-3 mb-6">
+      <div className="flex flex-wrap gap-2 sm:gap-3 mb-6">
         {/* Assign */}
         <div className="relative">
           <button

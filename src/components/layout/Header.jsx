@@ -5,7 +5,7 @@ import { Button } from "../AddNoteBtn/Button";
 
 export const Header = ({ handleCreate, searchTerm, setSearchTerm }) => {
   return (
-    <div className="flex items-center justify-center gap-2 mt-6 w-full max-w-xl">
+    <div className="flex items-center justify-center gap-2 w-full">
       <PageName label={"Notes"} className="w-14 flex-none" />
       <div className="flex justify-center items-center gap-2">
         <SearchInput

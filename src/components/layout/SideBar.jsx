@@ -1,60 +1,58 @@
-import React from "react";
+import { useState } from "react";
+
 import { ToggleMode } from "../Togglemode/ToggleMode";
-import { Tags, ChartPie, FileText } from "lucide-react";
+import { Tags, ChartPie, FileText, X } from "lucide-react";
 
 export const SideBar = ({
   isLightMode,
   setIsLightMode,
   activePage,
   onNavigate,
+  isDrawerOpen,
+  setIsDrawerOpen,
 }) => {
   const menuItems = [
     { id: "notes", label: "My Notes", icon: FileText },
     { id: "labels", label: "Labels", icon: Tags },
     { id: "productivity", label: "Productivity", icon: ChartPie },
   ];
-  const [isDrawerOpen, setIsDrawerOpen] = React.useState(false);
+
+  const handleNavigate = (id) => {
+    onNavigate(id);
+    setIsDrawerOpen(false);
+  };
+
+  if (!isDrawerOpen) return null;
 
   return (
-    <div className="drawer">
-      <input
-        id="my-drawer-1"
-        type="checkbox"
-        className="drawer-toggle"
-        checked={isDrawerOpen}
-        onChange={(e) => setIsDrawerOpen(e.target.checked)}
+    <div className="fixed inset-0 z-50">
+      <button
+        type="button"
+        onClick={() => setIsDrawerOpen(false)}
+        className="absolute inset-0 bg-black/40"
+        aria-label="Close sidebar"
       />
 
-      <div className="drawer-content">
-        <label
-          htmlFor="my-drawer-1"
-          className="btn btn-ghost drawer-button"
-          aria-label="Open sidebar"
-        >
-          <span className="text-xl">☰</span>
-        </label>
-      </div>
+      <aside className="absolute left-0 top-0 flex flex-col w-[min(18rem,85vw)] h-full bg-base-200 text-base-content shadow-xl p-4">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-lg font-bold">Notion Lite</h2>
 
-      <div className="drawer-side z-50">
-        <label
-          htmlFor="my-drawer-1"
-          aria-label="Close sidebar"
-          className="drawer-overlay"
-        />
+          <button
+            type="button"
+            onClick={() => setIsDrawerOpen(false)}
+            className="btn btn-ghost btn-square"
+            aria-label="Close sidebar"
+          >
+            <X size={20} />
+          </button>
+        </div>
 
-        <ul className="menu bg-base-200 text-base-content min-h-full w-72 p-4 gap-2">
-          <li className="menu-title">
-            <span>Notion Lite</span>
-          </li>
-
+        <ul className="menu gap-2 w-full">
           {menuItems.map(({ id, label, icon: Icon }) => (
             <li key={id}>
               <button
                 type="button"
-                onClick={() => {
-                  onNavigate(id);
-                  setIsDrawerOpen(false);
-                }}
+                onClick={() => handleNavigate(id)}
                 className={activePage === id ? "active" : ""}
               >
                 <Icon size={18} />
@@ -62,17 +60,16 @@ export const SideBar = ({
               </button>
             </li>
           ))}
-
-          <li className="mt-auto">
-            <div className="flex items-center justify-between">
-              <ToggleMode
-                isLightMode={isLightMode}
-                setIsLightMode={setIsLightMode}
-              />
-            </div>
-          </li>
         </ul>
-      </div>
+
+        <div className="mt-auto border-t border-base-300 pt-4 flex items-center justify-between">
+          <span className="text-sm font-medium">Appearance</span>
+          <ToggleMode
+            isLightMode={isLightMode}
+            setIsLightMode={setIsLightMode}
+          />
+        </div>
+      </aside>
     </div>
   );
 };

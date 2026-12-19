@@ -76,13 +76,24 @@ export const TaskPreview = ({
         setIsStatusOpen(false);
         setTaskEditor(task);
       }}
-      className="group w-full max-w-sm bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all duration-200"
+      className="
+  group
+  w-full
+  min-w-0
+  bg-white
+  rounded-xl
+  border border-slate-200
+  p-4 sm:p-5
+  shadow-sm
+  hover:shadow-md
+  transition-all duration-200
+"
     >
       <div className="flex items-start justify-between mb-2">
-        <h3 className="text-lg font-bold text-slate-800 truncate">
+        <h3 className="min-w-0 flex-1 text-lg font-bold text-slate-800 truncate">
           {task.title?.trim() ? task.title : "Untitled"}
         </h3>
-        <div className="flex items-center gap-2 opacity-100 group-hover:opacity-100 transition-opacity">
+        <div className="flex shrink-0 items-center gap-2 opacity-100 group-hover:opacity-100 transition-opacity">
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -116,62 +127,68 @@ export const TaskPreview = ({
         {task.description}
       </p>
 
-      {/* Labels */}
-      {task.labels?.length > 0 && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="flex flex-wrap gap-2 mt-3"
-        >
-          {task.labels.map((label) => (
-            <span
-              key={label}
-              className="bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium"
-            >
-              {label}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* Set Status */}
-      <div className="relative mb-3">
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsStatusOpen((prev) => !prev);
-          }}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition ${currentStatus.className}`}
-        >
-          <StatusIcon size={14} />
-          {currentStatus.label}
-        </button>
-
-        {isStatusOpen && (
+      {/* Labels + Status */}
+      <div className="flex flex-wrap items-center gap-2 mt-3 mb-3">
+        {/* Labels */}
+        {task.labels?.length > 0 && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute top-full left-0 mt-2 w-36 bg-white border border-slate-200 rounded-xl shadow-lg p-1 z-50"
+            className="flex flex-wrap gap-2"
           >
-            {Object.entries(statuses).map(([status, config]) => {
-              const Icon = config.icon;
-
-              return (
-                <button
-                  key={status}
-                  onClick={() => {
-                    onUpdateStatus(task.id, status);
-                    setIsStatusOpen(false);
-                  }}
-                  className={`flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm hover:bg-slate-100 transition ${
-                    task.status === status ? "font-semibold" : ""
-                  }`}
-                >
-                  <Icon size={15} className={config.className.split(" ")[0]} />
-                  {config.label}
-                </button>
-              );
-            })}
+            {task.labels.map((label) => (
+              <span
+                key={label}
+                className="bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium"
+              >
+                {label}
+              </span>
+            ))}
           </div>
         )}
+
+        {/* Status */}
+        <div className="relative">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsStatusOpen((prev) => !prev);
+            }}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition ${currentStatus.className}`}
+          >
+            <StatusIcon size={14} />
+            {currentStatus.label}
+          </button>
+
+          {isStatusOpen && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute top-full left-0 mt-2 w-36 bg-white border border-slate-200 rounded-xl shadow-lg p-1 z-50"
+            >
+              {Object.entries(statuses).map(([status, config]) => {
+                const Icon = config.icon;
+
+                return (
+                  <button
+                    key={status}
+                    onClick={() => {
+                      onUpdateStatus(task.id, status);
+                      setIsStatusOpen(false);
+                    }}
+                    className={`flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm hover:bg-slate-100 transition ${
+                      task.status === status ? "font-semibold" : ""
+                    }`}
+                  >
+                    <Icon
+                      size={15}
+                      className={config.className.split(" ")[0]}
+                    />
+                    {config.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Due Date */}
