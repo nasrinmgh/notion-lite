@@ -2,7 +2,7 @@
 
 A lightweight, installable notes and tasks app. Create notes with labels, due dates and checklists, track progress, and keep everything on your own device. No account and no server.
 
-**Live demo:** [YOUR-DEMO-URL](YOUR-DEMO-URL)
+**Live demo:** [https://notion-lite-hazel.vercel.app/](https://notion-lite-hazel.vercel.app/)
 
 ![Notion Lite on desktop](docs/screenshots/desktop-notes.png)
 
