@@ -10,9 +10,7 @@ export const App = () => {
   }, [isLightMode]);
 
   return (
-    <div className="flex flex-col justify-center items-center gap-5">
-      <AppLayout isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
-    </div>
+    <AppLayout isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
   );
 };
 

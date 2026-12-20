@@ -11,6 +11,24 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
   const [dueDate, setDueDate] = useState(task?.dueDate || "");
   // const [isDateOpen, setIsDateOpen] = useState(false);
   const [activeModule, setActiveModule] = useState(null);
+  const [checklist, setChecklist] = useState(task?.checklist || []);
+  const [newItem, setNewItem] = useState("");
+
+  const addItem = () => {
+    const text = newItem.trim();
+    if (!text) return;
+    setChecklist((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), text, done: false },
+    ]);
+    setNewItem("");
+  };
+  const toggleItem = (id) =>
+    setChecklist((prev) =>
+      prev.map((i) => (i.id === id ? { ...i, done: !i.done } : i)),
+    );
+  const removeItem = (id) =>
+    setChecklist((prev) => prev.filter((i) => i.id !== id));
 
   const toggleModule = (module) => {
     setActiveModule((prev) => (prev === module ? null : module));
@@ -27,6 +45,7 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
         description: description.trim(),
         labels: selectedLabels,
         dueDate: dueDate,
+        checklist: checklist,
         status: task.status || "todo",
       });
     } else {
@@ -35,9 +54,11 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
         id: crypto.randomUUID(),
         title: title.trim(),
         description: description.trim(),
+        createdAt: Date.now(),
         isPinned: false,
         labels: selectedLabels,
         dueDate: dueDate,
+        checklist: checklist,
         status: "todo",
       });
     }
@@ -56,16 +77,16 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
   return (
     <div
       className="
-  w-[calc(100%-2rem)]
-  max-w-lg
-  max-h-[calc(100dvh-2rem)]
-  overflow-y-auto
-  bg-slate-900
-  border border-slate-800
-  rounded-2xl
-  shadow-xl
-  p-4 sm:p-5
-  text-slate-300
+    w-[calc(100%-2rem)]
+    max-w-lg
+    max-h-[calc(100dvh-2rem)]
+    overflow-y-auto overflow-x-hidden
+    bg-slate-900
+    border border-slate-800
+    rounded-2xl
+    shadow-xl
+    p-4 sm:p-5
+    text-slate-300
 "
     >
       {/* Title */}
@@ -90,59 +111,98 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         rows={3}
-        className="w-full bg-transparent placeholder-slate-500 outline-none resize-none mb-6"
+        className="w-full bg-transparent placeholder-slate-500 outline-none resize-none mb-4"
       />
+      {/* Checklist */}
+      <div className="mb-6 flex flex-col gap-2">
+        {checklist.map((item) => (
+          <div key={item.id} className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={item.done}
+              onChange={() => toggleItem(item.id)}
+              className="checkbox checkbox-sm checkbox-primary"
+            />
+            <span
+              className={`min-w-0 flex-1 break-words text-sm ${item.done ? "line-through text-slate-500" : ""}`}
+            >
+              {item.text}
+            </span>
+            <button
+              type="button"
+              onClick={() => removeItem(item.id)}
+              className="p-1 text-slate-500 hover:text-red-400"
+              aria-label={`Remove ${item.text}`}
+            >
+              <XIcon size={14} />
+            </button>
+          </div>
+        ))}
+
+        <input
+          type="text"
+          value={newItem}
+          onChange={(e) => setNewItem(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") addItem();
+          }}
+          placeholder="+ Add a checklist item"
+          className="w-full bg-transparent text-sm placeholder-slate-500 outline-none"
+        />
+      </div>
 
       {/* Action buttons */}
-      <div className="flex flex-wrap gap-2 sm:gap-3 mb-6">
-        {/* Assign */}
-        <div className="relative">
+      <div className="flex flex-wrap gap-2 sm:gap-3 mb-4">
+        {[
+          { id: "assign", label: "Assign", icon: User },
+          { id: "label", label: "Label", icon: Tag },
+          { id: "date", label: "Due date", icon: Calendar },
+        ].map(({ id, label, icon: Icon }) => (
           <button
+            key={id}
             type="button"
-            onClick={() => toggleModule("assign")}
-            className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
+            onClick={() => toggleModule(id)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm transition ${
+              activeModule === id
+                ? "bg-indigo-600 text-white"
+                : "bg-slate-800 hover:bg-slate-700"
+            }`}
           >
-            <User size={16} />
-            Assign
+            <Icon size={16} />
+            {label}
           </button>
+        ))}
+      </div>
 
+      {/* Inline panel for the active action */}
+      {activeModule && (
+        <div className="mb-6 rounded-xl border border-slate-700 bg-slate-800 p-3">
           {activeModule === "assign" && (
-            <div className="absolute bottom-full left-0 mb-2 w-40 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-2 z-50">
-              <button type="button" onClick={() => setActiveModule(null)}>
-                Nasrin
-              </button>
-              <button type="button" onClick={() => setActiveModule(null)}>
-                Alex
-              </button>
-              <button type="button" onClick={() => setActiveModule(null)}>
-                Sam
-              </button>
+            <div className="flex flex-col gap-1">
+              {["Nasrin", "Alex", "Sam"].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setActiveModule(null)}
+                  className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-700 transition"
+                >
+                  {name}
+                </button>
+              ))}
             </div>
           )}
-        </div>
-
-        {/* Label */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => toggleModule("label")}
-            className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
-          >
-            <Tag size={16} />
-            Label
-          </button>
 
           {activeModule === "label" && (
-            <div className="absolute bottom-full left-0 mb-2 w-40 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-2 z-50">
+            <div className="flex flex-wrap gap-2">
               {labels.map((label) => (
                 <button
                   key={label}
                   type="button"
                   onClick={() => handleLabelToggle(label)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition ${
+                  className={`px-3 py-1.5 rounded-full text-sm transition ${
                     selectedLabels.includes(label)
                       ? "bg-indigo-600 text-white"
-                      : "text-slate-300 hover:bg-slate-700"
+                      : "bg-slate-700 text-slate-300 hover:bg-slate-600"
                   }`}
                 >
                   {label}
@@ -150,28 +210,16 @@ export default function TaskCard({ onClose, setTaskData, task, labels }) {
               ))}
             </div>
           )}
-        </div>
-
-        {/* Due date */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => toggleModule("date")}
-            className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full text-sm transition"
-          >
-            <Calendar size={16} />
-            Due date
-          </button>
 
           {activeModule === "date" && (
-            <div className="absolute bottom-full left-0 mb-2 w-72 max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:translate-x-0 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-3 z-50">
-              {" "}
-              <DatePicker dueDate={dueDate} setDueDate={setDueDate} />
-            </div>
+            <DatePicker
+              onClick={() => setDueDate(date)}
+              dueDate={dueDate}
+              setDueDate={setDueDate}
+            />
           )}
         </div>
-      </div>
-
+      )}
       {/* Bottom row */}
       <div className="flex items-center justify-between border-t border-slate-800 pt-4">
         <button className="flex items-center gap-2 text-slate-400 hover:text-slate-200 transition text-sm">

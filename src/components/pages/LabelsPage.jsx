@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Plus, Pencil, Trash2, Check, X } from "lucide-react";
+import { Button } from "../AddNoteBtn/Button";
+import { PageName } from "../ui/PageName";
 
 export const LabelsPage = ({
   labels,
@@ -59,15 +61,13 @@ export const LabelsPage = ({
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto px-4 sm:px-6 py-6">
-      <h2 className="text-2xl font-bold">Manage Labels</h2>
-
-      <p className="mt-2 text-slate-500">
-        Create and organize your note labels.
-      </p>
-
+    <div className="w-full flex flex-col gap-6">
+      <PageName
+        title="Manage Labels"
+        description="Create and organize your note labels."
+      />
       {/* Add label */}
-      <div className="flex flex-col sm:flex-row gap-2 mt-6">
+      <div className="flex items-center gap-3">
         <input
           type="text"
           value={newLabel}
@@ -81,21 +81,18 @@ export const LabelsPage = ({
           placeholder="Enter a label name"
           className="input input-bordered flex-1"
         />
-
-        <button type="button" onClick={handleAdd} className="btn btn-primary">
+        <Button type="primary" onClick={handleAdd} className="shrink-0">
           <Plus size={18} />
           Add
-        </button>
+        </Button>
       </div>
-
-      {error && <p className="text-error text-sm mt-2">{error}</p>}
-
+      {error && <p className="text-error text-sm -mt-3">{error}</p>}
       {/* Label list */}
-      <div className="mt-6 space-y-3">
+      <div className="flex flex-col gap-3">
         {labels.map((label) => (
           <div
             key={label}
-            className="flex items-center justify-between gap-3 p-3 rounded-lg bg-base-200"
+            className="flex items-center justify-between gap-3 min-h-14 px-4 py-2 rounded-xl border border-base-300 bg-base-100"
           >
             {editingLabel === label ? (
               <>

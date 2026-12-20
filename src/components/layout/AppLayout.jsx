@@ -8,19 +8,12 @@ import { EmptyState } from "../ui/EmptyState";
 import { LabelsPage } from "../pages/LabelsPage";
 import { ProductivityPage } from "../pages/ProductivityPage";
 import { Menu } from "lucide-react";
+import { useLocalStorage } from "../../hooks/useLocalStorage";
 
 export const AppLayout = ({ isLightMode, setIsLightMode }) => {
-  const [tasks, setTasks] = useState(() => {
-    try {
-      const savedTasks = localStorage.getItem("notion-lite-tasks");
-
-      return savedTasks ? JSON.parse(savedTasks) : [];
-    } catch (error) {
-      console.error("Could not load tasks:", error);
-      return [];
-    }
-  });
+  const [tasks, setTasks] = useLocalStorage("notion-lite-tasks", []);
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
   const [filters, setFilters] = useState({
     label: "all",
     status: "all",
@@ -29,17 +22,12 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const [taskEditor, setTaskEditor] = useState(null);
   const [activePage, setActivePage] = useState("notes");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [labels, setLabels] = useState(() => {
-    try {
-      const savedLabels = localStorage.getItem("notion-lite-labels");
-      return savedLabels
-        ? JSON.parse(savedLabels)
-        : ["Work", "Home", "School", "Fun"];
-    } catch (error) {
-      console.error("Could not load labels:", error);
-      return ["Work", "Home", "School", "Fun"];
-    }
-  });
+  const [labels, setLabels] = useLocalStorage("notion-lite-labels", [
+    "Work",
+    "Home",
+    "School",
+    "Fun",
+  ]);
 
   useEffect(() => {
     localStorage.setItem("notion-lite-labels", JSON.stringify(labels));
@@ -131,8 +119,36 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
       prev.map((task) => (task.id === id ? { ...task, status } : task)),
     );
   };
-  // * Search & Filter  logics * //
-  // Search & Filter logic
+
+  const handleExport = () => {
+    const blob = new Blob([JSON.stringify({ tasks, labels }, null, 2)], {
+      type: "application/json",
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `notion-lite-backup-${todayDate}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const handleImport = async (file) => {
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data.tasks) || !Array.isArray(data.labels)) {
+        throw new Error("Invalid backup");
+      }
+      if (
+        !window.confirm(
+          "This will replace your current notes and labels. Continue?",
+        )
+      )
+        return;
+      setTasks(data.tasks);
+      setLabels(data.labels);
+    } catch {
+      window.alert("That file isn't a valid Notion Lite backup.");
+    }
+  };
 
   const today = new Date();
   const todayDate = [
@@ -176,8 +192,16 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   });
 
   // Keep pinned tasks at the top
+  const sortFns = {
+    newest: (a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0),
+    oldest: (a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0),
+    due: (a, b) => (a.dueDate || "9999").localeCompare(b.dueDate || "9999"),
+    title: (a, b) => (a.title ?? "").localeCompare(b.title ?? ""),
+  };
+
+  // Pinned first, then the chosen sort
   const sortedTasks = [...filteredTasks].sort(
-    (a, b) => Number(b.isPinned) - Number(a.isPinned),
+    (a, b) => Number(b.isPinned) - Number(a.isPinned) || sortFns[sortBy](a, b),
   );
 
   const hasActiveFilters =
@@ -198,75 +222,75 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   };
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center gap-6 px-4 pb-8">
-      <div className="w-full max-w-6xl flex flex-col gap-6">
-        <div className="w-full flex items-center gap-3">
+    <div className="w-full min-h-screen">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-8 flex flex-col gap-6">
+        {/* Top bar */}
+        <div className="flex items-center gap-2 h-14">
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="btn btn-ghost btn-square shrink-0"
+            className="flex h-10 items-center justify-center rounded-md hover:opacity-70"
             aria-label="Open sidebar"
           >
             <Menu size={24} />
           </button>
-
           <span className="text-lg font-bold">Notion Lite</span>
         </div>
-      </div>
-      {activePage === "notes" && (
-        <>
-          <Header
-            handleCreate={handleCreate}
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
+        {activePage === "notes" && (
+          <>
+            <Header
+              handleCreate={handleCreate}
+              searchTerm={searchTerm}
+              setSearchTerm={setSearchTerm}
+              labels={labels}
+              filters={filters}
+              setFilters={setFilters}
+              onResetFilters={handleResetFilters}
+              hasActiveFilters={hasActiveFilters}
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+            />
+
+            {tasks.length === 0 && (
+              <EmptyState
+                icon={File}
+                title="No Notes Yet"
+                message="Create your first notes to get started"
+              />
+            )}
+            {hasNoResults && (
+              <EmptyState
+                icon={Search}
+                title="No Matching Notes"
+                message="Try changing your search or filters."
+              />
+            )}
+            {tasks.length > 0 && filteredTasks.length > 0 && (
+              <TasksContainer
+                tasks={sortedTasks}
+                setTasks={setTasks}
+                onDelete={handleDelete}
+                setTaskEditor={setTaskEditor}
+                onTogglePin={handleTogglePin}
+                onUpdateStatus={handleUpdateStatus}
+              />
+            )}
+          </>
+        )}
+        {activePage === "labels" && (
+          <LabelsPage
             labels={labels}
-            filters={filters}
-            setFilters={setFilters}
-            onResetFilters={handleResetFilters}
-            hasActiveFilters={hasActiveFilters}
+            onAddLabel={handleAddLabel}
+            onRenameLabel={handleRenameLabel}
+            onDeleteLabel={handleDeleteLabel}
           />
-          {tasks.length === 0 && (
-            <EmptyState
-              icon={File}
-              title="No Notes Yet"
-              message="Create your first notes to get started"
-            />
-          )}
+        )}
+        {activePage === "productivity" && <ProductivityPage tasks={tasks} />}
+      </div>
 
-          {hasNoResults && (
-            <EmptyState
-              icon={Search}
-              title="No Matching Notes"
-              message="Try changing your search or filters."
-            />
-          )}
-          {tasks.length > 0 && filteredTasks.length > 0 && (
-            <TasksContainer
-              tasks={sortedTasks}
-              setTasks={setTasks}
-              onDelete={handleDelete}
-              setTaskEditor={setTaskEditor}
-              onTogglePin={handleTogglePin}
-              onUpdateStatus={handleUpdateStatus}
-            />
-          )}
-        </>
-      )}
-
-      {activePage === "labels" && (
-        <LabelsPage
-          labels={labels}
-          onAddLabel={handleAddLabel}
-          onRenameLabel={handleRenameLabel}
-          onDeleteLabel={handleDeleteLabel}
-        />
-      )}
-      {activePage === "productivity" && <ProductivityPage tasks={tasks} />}
+      {/* Overlays stay outside the container */}
       {taskEditor && (
-        <div
-          className="fixed inset-0 flex items-center justify-center overflow-y-auto
-          p-4"
-        >
+        <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-4">
           <TaskCard
             task={taskEditor === "create" ? null : taskEditor}
             onClose={() => setTaskEditor(null)}
@@ -284,6 +308,8 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
         onNavigate={setActivePage}
         isDrawerOpen={isDrawerOpen}
         setIsDrawerOpen={setIsDrawerOpen}
+        onExport={handleExport}
+        onImport={handleImport}
       />
     </div>
   );

@@ -1,7 +1,6 @@
-import { useState } from "react";
-
+import { useRef } from "react";
 import { ToggleMode } from "../Togglemode/ToggleMode";
-import { Tags, ChartPie, FileText, X } from "lucide-react";
+import { Tags, ChartPie, FileText, X, Download, Upload } from "lucide-react";
 
 export const SideBar = ({
   isLightMode,
@@ -10,7 +9,10 @@ export const SideBar = ({
   onNavigate,
   isDrawerOpen,
   setIsDrawerOpen,
+  onExport,
+  onImport,
 }) => {
+  const fileRef = useRef(null);
   const menuItems = [
     { id: "notes", label: "My Notes", icon: FileText },
     { id: "labels", label: "Labels", icon: Tags },
@@ -61,6 +63,35 @@ export const SideBar = ({
             </li>
           ))}
         </ul>
+
+        <div className="mt-auto flex flex-col gap-2 border-t border-base-300 pt-4 mb-4">
+          <span className="text-sm font-medium">Backup</span>
+          <button
+            type="button"
+            onClick={onExport}
+            className="btn btn-outline btn-sm justify-start gap-2"
+          >
+            <Download size={16} /> Export data
+          </button>
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            className="btn btn-outline btn-sm justify-start gap-2"
+          >
+            <Upload size={16} /> Import data
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) onImport(file);
+            }}
+          />
+        </div>
 
         <div className="mt-auto border-t border-base-300 pt-4 flex items-center justify-between">
           <span className="text-sm font-medium">Appearance</span>

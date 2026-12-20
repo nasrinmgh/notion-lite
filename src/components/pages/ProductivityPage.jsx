@@ -1,4 +1,5 @@
 import React from "react";
+import { PageName } from "../ui/PageName";
 
 export const ProductivityPage = ({ tasks }) => {
   const totalTasks = tasks.length;
@@ -41,44 +42,46 @@ export const ProductivityPage = ({ tasks }) => {
     },
   ];
 
+  const card = "rounded-xl border border-base-300 bg-base-100 p-5";
   return (
-    <div className="w-full">
-      <h2 className="text-xl font-semibold mb-6">Productivity</h2>
-
+    <div className="w-full flex flex-col gap-6">
+      <PageName
+        title="Productivity"
+        description="Track how your tasks are progressing."
+      />
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-base-200 rounded-xl p-5">
+        <div className="{card} rounded-xl p-5">
           <p className="text-sm opacity-70">Total tasks</p>
           <p className="text-3xl font-bold mt-2">{totalTasks}</p>
         </div>
 
-        <div className="bg-base-200 rounded-xl p-5">
+        <div className="{card} rounded-xl p-5">
           <p className="text-sm opacity-70">Completed</p>
           <p className="text-3xl font-bold mt-2">{completedTasks}</p>
         </div>
 
-        <div className="bg-base-200 rounded-xl p-5">
+        <div className="{card} rounded-xl p-5">
           <p className="text-sm opacity-70">Remaining</p>
           <p className="text-3xl font-bold mt-2">{remainingTasks}</p>
         </div>
       </div>
-
       {/* Overall progress */}
-      <div className="bg-base-200 rounded-xl p-5 mt-6">
+      <div className="{card} rounded-xl p-5 mt-6">
         <div className="flex justify-between items-center mb-4">
           <div>
             <h3 className="font-semibold">Overall progress</h3>
             <p className="text-sm opacity-60 mt-1">Completed tasks</p>
           </div>
 
-          <span className="text-2xl font-bold text-primary">
+          <span className="text-2xl font-bold text-indigo-600">
             {productivity}%
           </span>
         </div>
 
         <div className="w-full h-4 bg-base-300 rounded-full overflow-hidden">
           <div
-            className="h-full bg-primary rounded-full transition-all duration-500"
+            className="h-full bg-indigo-600 rounded-full transition-all duration-500"
             style={{ width: `${productivity}%` }}
           />
         </div>
@@ -88,9 +91,8 @@ export const ProductivityPage = ({ tasks }) => {
           <span>{remainingTasks} remaining</span>
         </div>
       </div>
-
       {/* Task distribution */}
-      <div className="bg-base-200 rounded-xl p-5 mt-6">
+      <div className="{card} rounded-xl p-5 mt-6">
         <h3 className="font-semibold mb-5">Task distribution</h3>
 
         {statuses.map((status) => (

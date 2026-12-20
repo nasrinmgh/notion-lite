@@ -12,6 +12,8 @@ export const Header = ({
   setFilters,
   onResetFilters,
   hasActiveFilters,
+  sortBy,
+  setSortBy,
 }) => {
   const handleFilterChange = (name, value) => {
     setFilters((prev) => ({
@@ -21,31 +23,24 @@ export const Header = ({
   };
 
   return (
-    <div className="w-full flex flex-col gap-4">
-      {/* Page title and main actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <PageName label="Notes" />
-
-        <div className="flex items-center gap-2">
-          <SearchInput
-            className="w-40 sm:w-64"
-            defaultValue={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-
-          <Button
-            type="primary"
-            label="New Note"
-            onClick={handleCreate}
-            className="w-32"
-          />
-        </div>
+    <div className="w-full flex flex-col gap-3">
+      <div className="flex items-center gap-3">
+        <SearchInput
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="flex-1"
+        />
+        <Button
+          type="primary"
+          label="New Note"
+          onClick={handleCreate}
+          className="shrink-0"
+        />
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <select
-          className="select select-bordered select-sm w-full sm:w-36"
+          className="select select-bordered w-full"
           value={filters.label}
           onChange={(e) => handleFilterChange("label", e.target.value)}
         >
@@ -58,7 +53,7 @@ export const Header = ({
         </select>
 
         <select
-          className="select select-bordered select-sm w-full sm:w-36"
+          className="select select-bordered w-full"
           value={filters.status}
           onChange={(e) => handleFilterChange("status", e.target.value)}
         >
@@ -69,7 +64,7 @@ export const Header = ({
         </select>
 
         <select
-          className="select select-bordered select-sm w-full sm:w-36"
+          className="select select-bordered w-full"
           value={filters.dueDate}
           onChange={(e) => handleFilterChange("dueDate", e.target.value)}
         >
@@ -80,7 +75,20 @@ export const Header = ({
           <option value="none">No due date</option>
         </select>
 
-        {hasActiveFilters && (
+        <select
+          className="select select-bordered w-full"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+        >
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="due">Sort: Due date</option>
+          <option value="title">Sort: Title A-Z</option>
+        </select>
+      </div>
+
+      {hasActiveFilters && (
+        <div className="flex justify-end">
           <button
             type="button"
             onClick={onResetFilters}
@@ -88,8 +96,8 @@ export const Header = ({
           >
             Clear filters
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

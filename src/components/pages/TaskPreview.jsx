@@ -80,9 +80,9 @@ export const TaskPreview = ({
   group
   w-full
   min-w-0
-  bg-white
+  bg-base-100
   rounded-xl
-  border border-slate-200
+  border border-base-300
   p-4 sm:p-5
   shadow-sm
   hover:shadow-md
@@ -190,6 +190,28 @@ export const TaskPreview = ({
           )}
         </div>
       </div>
+
+      {task.checklist?.length > 0 &&
+        (() => {
+          const total = task.checklist.length;
+          const done = task.checklist.filter((i) => i.done).length;
+          return (
+            <div className="mt-3">
+              <div className="mb-1 flex justify-between text-xs text-slate-500">
+                <span>Checklist</span>
+                <span>
+                  {done}/{total}
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div
+                  className="h-full rounded-full bg-indigo-600 transition-all"
+                  style={{ width: `${(done / total) * 100}%` }}
+                />
+              </div>
+            </div>
+          );
+        })()}
 
       {/* Due Date */}
       {task.dueDate && task.status !== "completed" && (
