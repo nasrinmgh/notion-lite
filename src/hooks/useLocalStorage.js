@@ -1,12 +1,18 @@
 import { useState, useEffect } from "react";
 
-export const useLocalStorage = (key, initialValue) => {
+const resolveInitialValue = (initialValue) =>
+  typeof initialValue === "function" ? initialValue() : initialValue;
+
+export const useLocalStorage = (key, initialValue, sanitize) => {
   const [value, setValue] = useState(() => {
     try {
       const saved = localStorage.getItem(key);
-      return saved ? JSON.parse(saved) : initialValue;
+      if (saved == null) return resolveInitialValue(initialValue);
+
+      const parsed = JSON.parse(saved);
+      return sanitize ? sanitize(parsed) : parsed;
     } catch {
-      return initialValue;
+      return resolveInitialValue(initialValue);
     }
   });
 

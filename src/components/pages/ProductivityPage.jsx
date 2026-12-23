@@ -1,5 +1,12 @@
-import React from "react";
+import {
+  CircleCheckBig,
+  CircleDashed,
+  Clock,
+  Files,
+  ListTodo,
+} from "lucide-react";
 import { PageName } from "../ui/PageName";
+import "./ProductivityPage.css";
 
 export const ProductivityPage = ({ tasks }) => {
   const totalTasks = tasks.length;
@@ -28,93 +35,234 @@ export const ProductivityPage = ({ tasks }) => {
     {
       label: "To do",
       count: statusCounts.todo,
-      color: "bg-slate-400",
+      tone: "todo",
+      icon: CircleDashed,
     },
     {
       label: "In progress",
       count: statusCounts.inProgress,
-      color: "bg-blue-500",
+      tone: "progress",
+      icon: Clock,
     },
     {
       label: "Completed",
       count: statusCounts.completed,
-      color: "bg-green-500",
+      tone: "done",
+      icon: CircleCheckBig,
     },
   ];
 
-  const card = "rounded-xl border border-base-300 bg-base-100 p-5";
+  const metrics = [
+    {
+      number: "01",
+      label: "Total tasks",
+      value: totalTasks,
+      note: "on the desk",
+      icon: Files,
+      tone: "butter",
+    },
+    {
+      number: "02",
+      label: "Completed",
+      value: completedTasks,
+      note: "closed out",
+      icon: CircleCheckBig,
+      tone: "sage",
+    },
+    {
+      number: "03",
+      label: "Remaining",
+      value: remainingTasks,
+      note: "still in motion",
+      icon: ListTodo,
+      tone: "sky",
+    },
+  ];
+
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="page page--productivity">
       <PageName
-        title="Productivity"
-        description="Track how your tasks are progressing."
+        eyebrow="Desk / Productivity"
+        title={
+          <>
+            The progress <em>ledger.</em>
+          </>
+        }
+        description="A plain-spoken tally of what is finished, what is still moving and what has barely been started."
+        aside={
+          <div className="paper-stamp" aria-hidden="true">
+            <span className="paper-stamp__inner">
+              <span>desk</span>
+              <strong>Tally</strong>
+              <span>snapshot</span>
+            </span>
+          </div>
+        }
       />
-      {/* Summary cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="{card} rounded-xl p-5">
-          <p className="text-sm opacity-70">Total tasks</p>
-          <p className="text-3xl font-bold mt-2">{totalTasks}</p>
-        </div>
 
-        <div className="{card} rounded-xl p-5">
-          <p className="text-sm opacity-70">Completed</p>
-          <p className="text-3xl font-bold mt-2">{completedTasks}</p>
-        </div>
+      {/* Summary ledger */}
+      <section className="ledger-stats" aria-label="Task totals">
+        {metrics.map(({ number, label, value, note, icon, tone }, index) => {
+          const Icon = icon;
 
-        <div className="{card} rounded-xl p-5">
-          <p className="text-sm opacity-70">Remaining</p>
-          <p className="text-3xl font-bold mt-2">{remainingTasks}</p>
-        </div>
-      </div>
-      {/* Overall progress */}
-      <div className="{card} rounded-xl p-5 mt-6">
-        <div className="flex justify-between items-center mb-4">
-          <div>
-            <h3 className="font-semibold">Overall progress</h3>
-            <p className="text-sm opacity-60 mt-1">Completed tasks</p>
+          return (
+            <article
+              key={label}
+              className="ledger-stat"
+              data-tone={tone}
+              style={{ "--stat-order": index }}
+            >
+              <div className="ledger-stat__top">
+                <span className="ledger-stat__number" aria-hidden="true">
+                  {number}
+                </span>
+                <span className="ledger-stat__icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+              </div>
+
+              <p className="ledger-stat__value">{value}</p>
+
+              <div className="ledger-stat__bottom">
+                <h2>{label}</h2>
+                <span>{note}</span>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <div className="ledger-grid">
+        {/* Overall progress */}
+        <section className="ledger-panel" aria-labelledby="progress-title">
+          <div className="ledger-panel__head">
+            <div>
+              <p className="eyebrow">
+                <span className="eyebrow__rule" aria-hidden="true" />
+                Tally / 01
+              </p>
+              <h2 id="progress-title">Overall progress</h2>
+            </div>
+            <span className="ledger-panel__tag">Completion</span>
           </div>
 
-          <span className="text-2xl font-bold text-indigo-600">
-            {productivity}%
-          </span>
-        </div>
-
-        <div className="w-full h-4 bg-base-300 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-indigo-600 rounded-full transition-all duration-500"
-            style={{ width: `${productivity}%` }}
-          />
-        </div>
-
-        <div className="flex justify-between text-xs opacity-60 mt-3">
-          <span>{completedTasks} completed</span>
-          <span>{remainingTasks} remaining</span>
-        </div>
-      </div>
-      {/* Task distribution */}
-      <div className="{card} rounded-xl p-5 mt-6">
-        <h3 className="font-semibold mb-5">Task distribution</h3>
-
-        {statuses.map((status) => (
-          <div key={status.label} className="mb-5 last:mb-0">
-            <div className="flex justify-between text-sm mb-2">
-              <span className="font-medium">{status.label}</span>
-
-              <span className="opacity-70">
-                {status.count} ({getPercentage(status.count)}%)
-              </span>
+          <div className="score-body">
+            <div
+              className="score-dial"
+              style={{ "--score": `${productivity * 3.6}deg` }}
+              role="img"
+              aria-label={`${productivity}% of tasks are completed`}
+            >
+              <div className="score-dial__inner">
+                <span className="score-dial__value">
+                  {productivity}
+                  <sup>%</sup>
+                </span>
+                <span className="score-dial__caption">
+                  {completedTasks} of {totalTasks} finished
+                </span>
+              </div>
             </div>
 
-            <div className="w-full h-3 bg-base-300 rounded-full overflow-hidden">
+            <div className="score-details">
+              <div className="score-details__head">
+                <strong>Completed tasks</strong>
+                <span>{productivity}%</span>
+              </div>
+
               <div
-                className={`${status.color} h-full rounded-full transition-all duration-300`}
-                style={{
-                  width: `${getPercentage(status.count)}%`,
-                }}
-              />
+                className="score-bar"
+                role="progressbar"
+                aria-label="Overall completion"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={productivity}
+              >
+                <span style={{ width: `${productivity}%` }} />
+              </div>
+
+              <div className="score-legend">
+                <span>
+                  <i className="score-legend__dot score-legend__dot--done" />
+                  {completedTasks} completed
+                </span>
+                <span>
+                  <i className="score-legend__dot score-legend__dot--left" />
+                  {remainingTasks} remaining
+                </span>
+              </div>
+
+              <p className="score-note">
+                A little every day fills the page.
+              </p>
             </div>
           </div>
-        ))}
+        </section>
+
+        {/* Task distribution */}
+        <section
+          className="ledger-panel ledger-panel--split"
+          aria-labelledby="distribution-title"
+        >
+          <div className="ledger-panel__head">
+            <div>
+              <p className="eyebrow">
+                <span className="eyebrow__rule" aria-hidden="true" />
+                Tally / 02
+              </p>
+              <h2 id="distribution-title">Task distribution</h2>
+            </div>
+            <span className="ledger-panel__tag">By status</span>
+          </div>
+
+          <div className="split-list">
+            {statuses.map((status) => {
+              const Icon = status.icon;
+              const percentage = getPercentage(status.count);
+
+              return (
+                <div
+                  key={status.label}
+                  className="split-row"
+                  data-tone={status.tone}
+                >
+                  <div className="split-row__head">
+                    <span className="split-row__label">
+                      <span className="split-row__icon" aria-hidden="true">
+                        <Icon size={14} />
+                      </span>
+                      {status.label}
+                    </span>
+
+                    <span className="split-row__figure">
+                      {status.count}
+                      <small>{percentage}%</small>
+                    </span>
+                  </div>
+
+                  <div
+                    className="split-track"
+                    role="progressbar"
+                    aria-label={`${status.label}: ${status.count} of ${totalTasks}, ${percentage}%`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={percentage}
+                  >
+                    <span
+                      className="split-track__fill"
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="ledger-panel__foot">
+            Counts are rounded to the nearest percent, so the three bars may
+            not quite add up to 100.
+          </p>
+        </section>
       </div>
     </div>
   );

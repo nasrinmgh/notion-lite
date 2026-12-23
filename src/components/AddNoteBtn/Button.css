@@ -1,0 +1,47 @@
+/* Shared primary action — a letterpress ticket with a hard offset shadow */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 4px 16px 4px 4px;
+  box-shadow: 5px 5px 0 var(--shadow);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.action-btn:hover {
+  background: var(--accent-strong);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--shadow);
+}
+
+.action-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.action-btn svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 520px) {
+  .action-btn {
+    min-height: 48px;
+    padding: 0 20px;
+  }
+}

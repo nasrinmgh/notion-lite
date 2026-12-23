@@ -1,31 +1,22 @@
-import React from "react";
+import { Search } from "lucide-react";
+import "./SearchInput.css";
 
 export const SearchInput = ({ value, onChange, className = "" }) => (
-  <label
-    className={`input input-bordered flex items-center gap-2h-10 min-w-0 ${className}`}
-  >
-    <svg
-      className="h-[1em] opacity-50 shrink-0"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-    >
-      <g
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        strokeWidth="2"
-        fill="none"
-        stroke="currentColor"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.3-4.3" />
-      </g>
-    </svg>
-    <input
-      type="search"
-      value={value}
-      onChange={onChange}
-      placeholder="Search"
-      className="grow"
-    />
+  <label className={`search-field ${className}`}>
+    <span className="search-field__icon" aria-hidden="true">
+      <Search size={19} strokeWidth={2.2} />
+    </span>
+
+    <span className="search-field__body">
+      <span className="search-field__label">Look through the desk</span>
+      <input
+        type="search"
+        value={value}
+        onChange={onChange}
+        placeholder="Search notes by title or line..."
+        aria-label="Search notes"
+        className="search-field__input"
+      />
+    </span>
   </label>
 );

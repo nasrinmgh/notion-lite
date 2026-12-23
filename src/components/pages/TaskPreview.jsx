@@ -1,12 +1,17 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  Trash2,
-  Pin,
-  Calendar,
+  ArrowUpRight,
+  CalendarDays,
+  Check,
+  CheckCircle2,
+  ChevronDown,
   Circle,
   Clock,
-  CheckCircle2,
+  ListChecks,
+  Pin,
+  Trash2,
 } from "lucide-react";
+import "./TaskPreview.css";
 
 const getTodayDate = () => {
   const today = new Date();
@@ -32,17 +37,17 @@ const statuses = {
   todo: {
     label: "To do",
     icon: Circle,
-    className: "text-slate-500 bg-slate-100",
+    tone: "todo",
   },
   "in-progress": {
     label: "In progress",
     icon: Clock,
-    className: "text-blue-600 bg-blue-50",
+    tone: "progress",
   },
   completed: {
     label: "Completed",
     icon: CheckCircle2,
-    className: "text-green-600 bg-green-50",
+    tone: "done",
   },
 };
 
@@ -54,8 +59,40 @@ export const TaskPreview = ({
   onUpdateStatus,
 }) => {
   const [isStatusOpen, setIsStatusOpen] = useState(false);
-  const currentStatus = statuses[task.status || "todo"];
+  const statusMenuRef = useRef(null);
+  const statusButtonRef = useRef(null);
+  const currentStatus = statuses[task.status || "todo"] || statuses.todo;
   const today = getTodayDate();
+
+  useEffect(() => {
+    if (!isStatusOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!statusMenuRef.current?.contains(event.target)) {
+        setIsStatusOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsStatusOpen(false);
+        statusButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isStatusOpen]);
+
+  const openEditor = () => {
+    setIsStatusOpen(false);
+    setTaskEditor(task);
+  };
 
   const deadlineStatus =
     task.status === "completed"
@@ -69,120 +106,144 @@ export const TaskPreview = ({
         : null;
 
   const StatusIcon = currentStatus.icon;
+  const hasTitle = Boolean(task.title?.trim());
+  const displayTitle = hasTitle ? task.title : "Untitled";
 
   return (
-    <div
-      onClick={() => {
-        setIsStatusOpen(false);
-        setTaskEditor(task);
-      }}
-      className="
-  group
-  w-full
-  min-w-0
-  bg-base-100
-  rounded-xl
-  border border-base-300
-  p-4 sm:p-5
-  shadow-sm
-  hover:shadow-md
-  transition-all duration-200
-"
+    <article
+      onClick={openEditor}
+      className={`note-card ${task.isPinned ? "is-pinned" : ""} ${isStatusOpen ? "has-open-menu" : ""}`}
+      data-status={task.status || "todo"}
     >
-      <div className="flex items-start justify-between mb-2">
-        <h3 className="min-w-0 flex-1 text-lg font-bold text-slate-800 truncate">
-          {task.title?.trim() ? task.title : "Untitled"}
-        </h3>
-        <div className="flex shrink-0 items-center gap-2 opacity-100 group-hover:opacity-100 transition-opacity">
+      <span className="note-card__tape" aria-hidden="true" />
+
+      <header className="note-card__head">
+        <span className="note-card__kind">
+          {task.isPinned && (
+            <Pin size={11} fill="currentColor" aria-hidden="true" />
+          )}
+          {task.isPinned ? "Pinned leaf" : "Loose leaf"}
+        </span>
+
+        <div className="note-card__actions">
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onDelete();
             }}
-            className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+            className="icon-button icon-button--danger note-card__delete"
+            aria-label={`Delete ${displayTitle}`}
+            title="Delete note"
           >
-            <Trash2 size={18} />
+            <Trash2 size={17} />
           </button>
+
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onTogglePin(task.id);
             }}
-            className="flex items-center justify-center p-1.5 rounded-lg transition-colors hover:bg-slate-800"
+            className={`icon-button note-card__pin ${task.isPinned ? "is-active" : ""}`}
             title={task.isPinned ? "Unpin task" : "Pin task"}
+            aria-label={task.isPinned ? "Unpin note" : "Pin note"}
+            aria-pressed={task.isPinned}
           >
             <Pin
-              size={18}
+              size={17}
               fill={task.isPinned ? "currentColor" : "none"}
-              className={
-                task.isPinned
-                  ? "text-indigo-400"
-                  : "text-slate-400 hover:text-indigo-300"
-              }
-            />{" "}
+            />
           </button>
         </div>
-      </div>
-      <p className="text-sm text-slate-600 mb-6 line-clamp-3 leading-relaxed">
-        {task.description}
-      </p>
+      </header>
+
+      <h3
+        className={`note-card__title ${hasTitle ? "" : "is-untitled"}`}
+        title={displayTitle}
+      >
+        {displayTitle}
+      </h3>
+
+      {task.description ? (
+        <p className="note-card__desc">{task.description}</p>
+      ) : (
+        <p className="note-card__desc note-card__desc--empty">
+          No lines written here yet.
+        </p>
+      )}
 
       {/* Labels + Status */}
-      <div className="flex flex-wrap items-center gap-2 mt-3 mb-3">
-        {/* Labels */}
+      <div className="note-card__meta">
         {task.labels?.length > 0 && (
           <div
+            className="note-card__labels"
             onClick={(e) => e.stopPropagation()}
-            className="flex flex-wrap gap-2"
           >
             {task.labels.map((label) => (
-              <span
-                key={label}
-                className="bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium"
-              >
+              <span key={label} className="note-tag">
                 {label}
               </span>
             ))}
           </div>
         )}
 
-        {/* Status */}
-        <div className="relative">
+        <div className="status-menu" ref={statusMenuRef}>
           <button
+            ref={statusButtonRef}
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               setIsStatusOpen((prev) => !prev);
             }}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition ${currentStatus.className}`}
+            className="status-pill"
+            data-tone={currentStatus.tone}
+            aria-haspopup="menu"
+            aria-expanded={isStatusOpen}
+            aria-label={`Status: ${currentStatus.label}. Change status`}
           >
-            <StatusIcon size={14} />
-            {currentStatus.label}
+            <StatusIcon size={13} aria-hidden="true" />
+            <span>{currentStatus.label}</span>
+            <ChevronDown
+              className="status-pill__chevron"
+              size={12}
+              aria-hidden="true"
+            />
           </button>
 
           {isStatusOpen && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="absolute top-full left-0 mt-2 w-36 bg-white border border-slate-200 rounded-xl shadow-lg p-1 z-50"
+              className="status-pop"
+              role="menu"
+              aria-label="Change note status"
             >
               {Object.entries(statuses).map(([status, config]) => {
                 const Icon = config.icon;
+                const isCurrent = (task.status || "todo") === status;
 
                 return (
                   <button
                     key={status}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={isCurrent}
+                    data-tone={config.tone}
                     onClick={() => {
                       onUpdateStatus(task.id, status);
                       setIsStatusOpen(false);
                     }}
-                    className={`flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm hover:bg-slate-100 transition ${
-                      task.status === status ? "font-semibold" : ""
-                    }`}
+                    className={`status-pop__item ${isCurrent ? "is-current" : ""}`}
                   >
-                    <Icon
-                      size={15}
-                      className={config.className.split(" ")[0]}
-                    />
-                    {config.label}
+                    <Icon size={15} aria-hidden="true" />
+                    <span>{config.label}</span>
+                    {isCurrent && (
+                      <Check
+                        className="status-pop__check"
+                        size={13}
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -196,46 +257,65 @@ export const TaskPreview = ({
           const total = task.checklist.length;
           const done = task.checklist.filter((i) => i.done).length;
           return (
-            <div className="mt-3">
-              <div className="mb-1 flex justify-between text-xs text-slate-500">
-                <span>Checklist</span>
+            <div className="note-card__checklist">
+              <div className="note-card__checklist-head">
+                <span>
+                  <ListChecks size={13} aria-hidden="true" />
+                  Checklist
+                </span>
                 <span>
                   {done}/{total}
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                <div
-                  className="h-full rounded-full bg-indigo-600 transition-all"
-                  style={{ width: `${(done / total) * 100}%` }}
-                />
+              <div
+                className="note-card__progress"
+                role="progressbar"
+                aria-label="Checklist progress"
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={done}
+              >
+                <span style={{ width: `${(done / total) * 100}%` }} />
               </div>
             </div>
           );
         })()}
 
-      {/* Due Date */}
-      {task.dueDate && task.status !== "completed" && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className={`flex items-center gap-1.5 mt-3 text-xs font-medium ${
-            deadlineStatus === "overdue"
-              ? "text-red-400"
-              : deadlineStatus === "today"
-                ? "text-orange-400"
-                : "text-slate-400"
-          }`}
-        >
-          <Calendar size={14} />
-
-          <span>
-            {deadlineStatus === "overdue"
-              ? `Overdue · ${formatDate(task.dueDate)}`
-              : deadlineStatus === "today"
-                ? "Due today"
-                : `Due ${formatDate(task.dueDate)}`}
+      {/* Due Date + opening hint */}
+      <footer className="note-card__foot">
+        {task.dueDate && task.status !== "completed" ? (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`note-due note-due--${deadlineStatus}`}
+          >
+            <CalendarDays size={13} aria-hidden="true" />
+            <span>
+              {deadlineStatus === "overdue"
+                ? `Overdue · ${formatDate(task.dueDate)}`
+                : deadlineStatus === "today"
+                  ? "Due today"
+                  : `Due ${formatDate(task.dueDate)}`}
+            </span>
+          </div>
+        ) : (
+          <span className="note-card__no-date">
+            {task.status === "completed" ? "Closed out" : "No deadline"}
           </span>
-        </div>
-      )}
-    </div>
+        )}
+
+        <button
+          type="button"
+          className="note-card__open"
+          aria-label={`Open note: ${displayTitle}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            openEditor();
+          }}
+        >
+          Open
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </button>
+      </footer>
+    </article>
   );
 };

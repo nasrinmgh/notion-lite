@@ -9,14 +9,14 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["vite.svg"],
+      includeAssets: ["favicon.svg", "favicon.png", "apple-touch-icon.png"],
       manifest: {
         id: "/",
         name: "Notion Lite",
         short_name: "Notion Lite",
         description: "Simple notes, checklists and deadlines.",
-        theme_color: "#4f46e5",
-        background_color: "#f8f7f4",
+        theme_color: "#19251f",
+        background_color: "#f2ebdd",
         display: "standalone",
         start_url: "/",
         icons: [

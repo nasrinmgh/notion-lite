@@ -1,0 +1,34 @@
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: stretch;
+  gap: 26px 22px;
+  width: 100%;
+  padding-top: 6px;
+}
+
+.notes-grid > .note-card:nth-of-type(2) {
+  animation-delay: 0.035s;
+}
+
+.notes-grid > .note-card:nth-of-type(3) {
+  animation-delay: 0.07s;
+}
+
+.notes-grid > .note-card:nth-of-type(4) {
+  animation-delay: 0.105s;
+}
+
+.notes-grid > .note-card:nth-of-type(5) {
+  animation-delay: 0.14s;
+}
+
+.notes-grid > .note-card:nth-of-type(n + 6) {
+  animation-delay: 0.175s;
+}
+
+@media (max-width: 560px) {
+  .notes-grid {
+    gap: 24px 16px;
+  }
+}

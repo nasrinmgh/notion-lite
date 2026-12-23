@@ -1,8 +1,13 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { AppLayout } from "./components/layout/AppLayout";
+import { useLocalStorage } from "./hooks/useLocalStorage";
+
 export const App = () => {
-  const [isLightMode, setIsLightMode] = useState(true);
+  const [isLightMode, setIsLightMode] = useLocalStorage(
+    "notion-lite-theme",
+    true,
+    (stored) => (typeof stored === "boolean" ? stored : true),
+  );
 
   useEffect(() => {
     const root = document.documentElement;

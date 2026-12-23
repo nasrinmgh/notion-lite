@@ -1,40 +1,80 @@
-import React from "react";
+import { useRef } from "react";
+import { AlertCircle, Trash2, X } from "lucide-react";
+import { useDialogA11y } from "../../hooks/useDialogA11y";
+import "./DeleteTaskModal.css";
 
 const DeleteTaskModal = ({ isOpen, onConfirm, onCancel, taskTitle }) => {
+  const dialogRef = useRef(null);
+  const cancelButtonRef = useRef(null);
+
+  useDialogA11y({
+    active: isOpen,
+    onClose: onCancel,
+    containerRef: dialogRef,
+    initialFocusRef: cancelButtonRef,
+  });
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
-        {/* Header */}
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-            <span className="text-red-600 text-xl">!</span>
-          </div>
+    <div className="confirm-layer">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="confirm-card"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-note-title"
+        aria-describedby="delete-note-copy"
+      >
+        <span className="confirm-card__tape" aria-hidden="true" />
 
-          <div>
-            <h2 className="text-lg font-semibold text-gray-900">Delete task</h2>
-            <p className="mt-1 text-sm text-gray-600">
-              Are you sure you want to delete{" "}
-              <span className="font-medium">{taskTitle || "this task"}</span>?
-            </p>
-          </div>
+        <div className="confirm-card__top">
+          <span className="confirm-card__mark" aria-hidden="true">
+            <AlertCircle size={26} strokeWidth={2} />
+          </span>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="icon-button confirm-card__close"
+            aria-label="Close delete dialog"
+          >
+            <X size={17} />
+          </button>
         </div>
 
-        {/* Actions */}
-        <div className="mt-6 flex justify-end gap-3">
+        <p className="eyebrow confirm-card__eyebrow">
+          <span className="eyebrow__rule" aria-hidden="true" />
+          Before you tear it out
+        </p>
+
+        <h2 id="delete-note-title" className="confirm-card__title">
+          Delete this note?
+        </h2>
+
+        <p id="delete-note-copy" className="confirm-card__copy">
+          Are you sure you want to delete{" "}
+          <strong>{taskTitle || "this note"}</strong>? It will be gone for good
+          - no recycle bin, no undo.
+        </p>
+
+        <div className="confirm-card__actions">
           <button
+            ref={cancelButtonRef}
+            type="button"
             onClick={onCancel}
-            className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            className="confirm-btn confirm-btn--quiet"
           >
-            Cancel
+            Keep it
           </button>
 
           <button
+            type="button"
             onClick={onConfirm}
-            className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+            className="confirm-btn confirm-btn--danger"
           >
-            Delete
+            <Trash2 size={15} aria-hidden="true" />
+            Delete note
           </button>
         </div>
       </div>

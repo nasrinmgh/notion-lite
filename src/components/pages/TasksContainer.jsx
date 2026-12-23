@@ -1,11 +1,11 @@
-import React from "react";
 import { useState } from "react";
 import { TaskPreview } from "./TaskPreview";
 import DeleteTaskModal from "../ui/DeleteTaskModal";
+import "./TasksContainer.css";
 
 export const TasksContainer = ({
   tasks,
-  setTasks,
+  onDelete,
   setTaskEditor,
   onTogglePin,
   onUpdateStatus,
@@ -13,30 +13,29 @@ export const TasksContainer = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
 
+  const selectedTask = tasks.find((task) => task.id === selectedTaskId);
+
   const openDeleteModal = (id) => {
     setSelectedTaskId(id);
     setIsModalOpen(true);
   };
 
-  const handleConfirmDelete = () => {
-    setTasks((prev) => prev.filter((task) => task.id !== selectedTaskId));
+  const closeDeleteModal = () => {
     setIsModalOpen(false);
+    setSelectedTaskId(null);
+  };
+
+  const handleConfirmDelete = () => {
+    if (selectedTaskId) onDelete(selectedTaskId);
+    closeDeleteModal();
   };
 
   return (
-    <div
-      className="
-  grid
-  grid-cols-1
-  sm:grid-cols-2
-  xl:grid-cols-3
-  gap-4
-  w-full
-"
-    >
+    <div className="notes-grid">
       <DeleteTaskModal
         isOpen={isModalOpen}
-        onCancel={() => setIsModalOpen(false)}
+        taskTitle={selectedTask?.title?.trim() || undefined}
+        onCancel={closeDeleteModal}
         onConfirm={handleConfirmDelete}
       />
       {tasks.map((task) => (

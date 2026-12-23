@@ -1,0 +1,25 @@
+/* Page headings share most of their styling with the global .page-head rules.
+   This file holds only the small-screen adjustments. */
+
+@media (max-width: 720px) {
+  .page-head {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .page-sub {
+    margin-top: 13px;
+    font-size: 0.97rem;
+  }
+
+  .page-head__aside {
+    padding-bottom: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-head__aside {
+    display: none;
+  }
+}

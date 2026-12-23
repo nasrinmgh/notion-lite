@@ -1,8 +1,6 @@
 # Notion Lite
 
-A lightweight, installable notes and tasks app. Create notes with labels, due dates and checklists, track progress, and keep everything on your own device. No account and no server.
-
-**Live demo:** [YOUR-DEMO-URL](YOUR-DEMO-URL)
+A lightweight, installable notes and tasks app. Create notes with labels, due dates and checklists, track progress, and keep everything on your own device. No account and no app backend.
 
 ![Notion Lite on desktop](docs/screenshots/desktop-notes.png)
 
@@ -57,14 +55,15 @@ A lightweight, installable notes and tasks app. Create notes with labels, due da
 ## Tech stack
 
 - [React](https://react.dev/) with [Vite](https://vite.dev/)
-- [Tailwind CSS](https://tailwindcss.com/) and [daisyUI](https://daisyui.com/)
+- Custom CSS with design tokens, responsive layouts and animations
 - [lucide-react](https://lucide.dev/) icons
-- [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) for the manifest and service worker
+- [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) for the manifest and service worker
+- [DummyJSON Quotes API](https://dummyjson.com/docs/quotes) for a fresh sidebar quote on each page load
 - Browser `localStorage` for persistence
 
 ## Getting started
 
-Requirements: Node.js 18 or newer.
+Requirements: Node.js 20.19 or newer (or 22.12 or newer).
 
 ```bash
 # Clone the repository
@@ -101,9 +100,13 @@ The service worker only runs in a production build, so use `npm run preview` to 
 src/
 ├── App.jsx                  # Theme state and root layout
 ├── main.jsx                 # Entry point
-├── index.css                # Tailwind, daisyUI and theme variables
+├── index.css                # Global theme variables and base styles
 ├── hooks/
-│   └── useLocalStorage.js   # Persistent state helper
+│   ├── useLocalStorage.js   # Persistent state helper
+│   ├── useDialogA11y.js     # Dialog focus trap, Escape and scroll lock
+│   └── useRandomQuote.js    # Sidebar quote fetch with local fallback
+├── utils/
+│   └── data.js              # Stored-data sanitizing and backup validation
 └── components/
     ├── layout/              # AppLayout, Header, SideBar
     ├── pages/               # TasksContainer, TaskPreview, LabelsPage, ProductivityPage
@@ -117,7 +120,7 @@ docs/screenshots/            # Screenshots used in this README
 
 ## Data and privacy
 
-Everything is stored in your browser's `localStorage` under the keys `notion-lite-tasks` and `notion-lite-labels`. Nothing is sent to a server.
+Your notes, labels and theme preference are stored in your browser's `localStorage` under the keys `notion-lite-tasks`, `notion-lite-labels` and `notion-lite-theme`. Nothing about your notes is sent to a server. On each page load the sidebar requests one random quote from the public DummyJSON API; if that request fails, a built-in fallback quote is shown.
 
 Because of this:
 

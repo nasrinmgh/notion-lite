@@ -1,17 +1,26 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { Header } from "./Header";
 import { SideBar } from "./SideBar";
 import TaskCard from "../TaskCard/TaskCard";
 import { TasksContainer } from "../pages/TasksContainer";
-import { File, Search } from "lucide-react";
+import { FileText, Menu, Search } from "lucide-react";
 import { EmptyState } from "../ui/EmptyState";
 import { LabelsPage } from "../pages/LabelsPage";
 import { ProductivityPage } from "../pages/ProductivityPage";
-import { Menu } from "lucide-react";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
+import {
+  DEFAULT_LABELS,
+  normalizeStoredLabels,
+  normalizeStoredTasks,
+  parseBackup,
+} from "../../utils/data";
 
 export const AppLayout = ({ isLightMode, setIsLightMode }) => {
-  const [tasks, setTasks] = useLocalStorage("notion-lite-tasks", []);
+  const [tasks, setTasks] = useLocalStorage(
+    "notion-lite-tasks",
+    [],
+    normalizeStoredTasks,
+  );
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [filters, setFilters] = useState({
@@ -22,24 +31,11 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const [taskEditor, setTaskEditor] = useState(null);
   const [activePage, setActivePage] = useState("notes");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [labels, setLabels] = useLocalStorage("notion-lite-labels", [
-    "Work",
-    "Home",
-    "School",
-    "Fun",
-  ]);
-
-  useEffect(() => {
-    localStorage.setItem("notion-lite-labels", JSON.stringify(labels));
-  }, [labels]);
-  // TO SAVE TASKS IN LOCAL STORAGE
-  useEffect(() => {
-    try {
-      localStorage.setItem("notion-lite-tasks", JSON.stringify(tasks));
-    } catch (error) {
-      console.error("Could not save tasks:", error);
-    }
-  }, [tasks]);
+  const [labels, setLabels] = useLocalStorage(
+    "notion-lite-labels",
+    DEFAULT_LABELS,
+    normalizeStoredLabels,
+  );
 
   const handleAddLabel = (newLabel) => {
     const trimmedLabel = newLabel.trim();
@@ -80,6 +76,10 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
         ),
       })),
     );
+
+    setFilters((prev) =>
+      prev.label === oldLabel ? { ...prev, label: trimmedLabel } : prev,
+    );
   };
 
   const handleDeleteLabel = (labelToDelete) => {
@@ -90,6 +90,10 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
         ...task,
         labels: (task.labels ?? []).filter((label) => label !== labelToDelete),
       })),
+    );
+
+    setFilters((prev) =>
+      prev.label === labelToDelete ? { ...prev, label: "all" } : prev,
     );
   };
 
@@ -134,17 +138,25 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
   const handleImport = async (file) => {
     try {
       const data = JSON.parse(await file.text());
-      if (!Array.isArray(data.tasks) || !Array.isArray(data.labels)) {
-        throw new Error("Invalid backup");
-      }
+      const backup = parseBackup(data);
+
       if (
         !window.confirm(
           "This will replace your current notes and labels. Continue?",
         )
       )
         return;
-      setTasks(data.tasks);
-      setLabels(data.labels);
+
+      setTasks(backup.tasks);
+      setLabels(backup.labels);
+      setFilters((prev) => ({
+        ...prev,
+        label:
+          prev.label === "all" || backup.labels.includes(prev.label)
+            ? prev.label
+            : "all",
+      }));
+      setTaskEditor(null);
     } catch {
       window.alert("That file isn't a valid Notion Lite backup.");
     }
@@ -174,16 +186,19 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
     const matchesStatus =
       filters.status === "all" || taskStatus === filters.status;
 
-    // Due date
+    // Due date (completed notes no longer count as overdue or upcoming)
     const dueDate = task.dueDate;
+    const isCompleted = taskStatus === "completed";
     let matchesDueDate = true;
 
     if (filters.dueDate === "overdue") {
-      matchesDueDate = Boolean(dueDate) && dueDate < todayDate;
+      matchesDueDate =
+        !isCompleted && Boolean(dueDate) && dueDate < todayDate;
     } else if (filters.dueDate === "today") {
-      matchesDueDate = dueDate === todayDate;
+      matchesDueDate = !isCompleted && dueDate === todayDate;
     } else if (filters.dueDate === "upcoming") {
-      matchesDueDate = Boolean(dueDate) && dueDate > todayDate;
+      matchesDueDate =
+        !isCompleted && Boolean(dueDate) && dueDate > todayDate;
     } else if (filters.dueDate === "none") {
       matchesDueDate = !dueDate;
     }
@@ -221,76 +236,136 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
     });
   };
 
+  const hasTasks = tasks.length > 0;
+
   return (
-    <div className="w-full min-h-screen">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-8 flex flex-col gap-6">
-        {/* Top bar */}
-        <div className="flex items-center gap-2 h-14">
+    <div className="app-shell">
+      <div className="app-stage">
+        <header className="mobile-topbar">
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="flex h-10 items-center justify-center rounded-md hover:opacity-70"
+            className="mobile-menu-btn"
             aria-label="Open sidebar"
           >
-            <Menu size={24} />
+            <Menu size={21} strokeWidth={2.2} />
           </button>
-          <span className="text-lg font-bold">Notion Lite</span>
-        </div>
-        {activePage === "notes" && (
-          <>
-            <Header
-              handleCreate={handleCreate}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              labels={labels}
-              filters={filters}
-              setFilters={setFilters}
-              onResetFilters={handleResetFilters}
-              hasActiveFilters={hasActiveFilters}
-              sortBy={sortBy}
-              setSortBy={setSortBy}
-            />
 
-            {tasks.length === 0 && (
-              <EmptyState
-                icon={File}
-                title="No Notes Yet"
-                message="Create your first notes to get started"
+          <div className="mobile-brand" aria-label="Notion Lite">
+            <span className="mobile-brand__mark" aria-hidden="true">
+              N
+            </span>
+            <span className="mobile-brand__name">Notion Lite</span>
+          </div>
+
+          <span className="mobile-topbar__tag" aria-hidden="true">
+            Paper desk
+          </span>
+        </header>
+
+        <div className="app-frame">
+          <main className="desk-main">
+            {activePage === "notes" && (
+              <div className="page page--notes">
+                <section className="notes-intro">
+                  <div className="notes-intro__copy">
+                    <p className="eyebrow">
+                      <span className="eyebrow__rule" aria-hidden="true" />
+                      <span>Desk / Notes</span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {hasTasks
+                          ? `${filteredTasks.length} of ${tasks.length} in view`
+                          : "A quiet sheet"}
+                      </span>
+                    </p>
+                    <h1 className="page-title">
+                      Loose leaves &amp; <em>big plans.</em>
+                    </h1>
+                    <p className="page-sub">
+                      Everything you scribbled down, kept exactly where you left
+                      it — on this device and nowhere else.
+                    </p>
+                  </div>
+
+                  <div
+                    className="paper-stamp notes-intro__stamp"
+                    aria-hidden="true"
+                  >
+                    <span className="paper-stamp__inner">
+                      <span>local</span>
+                      <strong>Only</strong>
+                      <span>no cloud</span>
+                    </span>
+                  </div>
+                </section>
+
+                <Header
+                  handleCreate={handleCreate}
+                  searchTerm={searchTerm}
+                  setSearchTerm={setSearchTerm}
+                  labels={labels}
+                  filters={filters}
+                  setFilters={setFilters}
+                  onResetFilters={handleResetFilters}
+                  hasActiveFilters={hasActiveFilters}
+                  sortBy={sortBy}
+                  setSortBy={setSortBy}
+                />
+
+                {tasks.length === 0 && (
+                  <EmptyState
+                    icon={FileText}
+                    title="A clean sheet."
+                    message="Nothing on the desk yet. Start your first note and make a mark."
+                  />
+                )}
+                {hasNoResults && (
+                  <EmptyState
+                    icon={Search}
+                    title="No notes in that pile."
+                    message="Try a different word, or loosen the filters and let the pages breathe."
+                  />
+                )}
+                {tasks.length > 0 && filteredTasks.length > 0 && (
+                  <TasksContainer
+                    tasks={sortedTasks}
+                    onDelete={handleDelete}
+                    setTaskEditor={setTaskEditor}
+                    onTogglePin={handleTogglePin}
+                    onUpdateStatus={handleUpdateStatus}
+                  />
+                )}
+              </div>
+            )}
+
+            {activePage === "labels" && (
+              <LabelsPage
+                labels={labels}
+                onAddLabel={handleAddLabel}
+                onRenameLabel={handleRenameLabel}
+                onDeleteLabel={handleDeleteLabel}
               />
             )}
-            {hasNoResults && (
-              <EmptyState
-                icon={Search}
-                title="No Matching Notes"
-                message="Try changing your search or filters."
-              />
+
+            {activePage === "productivity" && (
+              <ProductivityPage tasks={tasks} />
             )}
-            {tasks.length > 0 && filteredTasks.length > 0 && (
-              <TasksContainer
-                tasks={sortedTasks}
-                setTasks={setTasks}
-                onDelete={handleDelete}
-                setTaskEditor={setTaskEditor}
-                onTogglePin={handleTogglePin}
-                onUpdateStatus={handleUpdateStatus}
-              />
-            )}
-          </>
-        )}
-        {activePage === "labels" && (
-          <LabelsPage
-            labels={labels}
-            onAddLabel={handleAddLabel}
-            onRenameLabel={handleRenameLabel}
-            onDeleteLabel={handleDeleteLabel}
-          />
-        )}
-        {activePage === "productivity" && <ProductivityPage tasks={tasks} />}
+          </main>
+
+          <footer className="desk-footer">
+            <span>Notion Lite / Paper Desk</span>
+            <span className="desk-footer__dot" aria-hidden="true">
+              ✦
+            </span>
+            <span>Kept on this device — no clouds involved</span>
+          </footer>
+        </div>
       </div>
 
       {/* Overlays stay outside the container */}
       {taskEditor && (
-        <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-4">
+        <div className="editor-overlay">
           <TaskCard
             task={taskEditor === "create" ? null : taskEditor}
             onClose={() => setTaskEditor(null)}
@@ -301,6 +376,7 @@ export const AppLayout = ({ isLightMode, setIsLightMode }) => {
           />
         </div>
       )}
+
       <SideBar
         isLightMode={isLightMode}
         setIsLightMode={setIsLightMode}
