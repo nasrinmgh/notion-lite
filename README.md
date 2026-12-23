@@ -1,6 +1,8 @@
 # Notion Lite
 
-A lightweight, installable notes and tasks app. Create notes with labels, due dates and checklists, track progress, and keep everything on your own device. No account and no app backend.
+A lightweight, installable notes and tasks app. Create notes with labels, due dates and checklists, track progress, and keep everything on your own device. No account and no server.
+
+**Live demo:** [YOUR-DEMO-URL](YOUR-DEMO-URL)
 
 ![Notion Lite on desktop](docs/screenshots/desktop-notes.png)
 
