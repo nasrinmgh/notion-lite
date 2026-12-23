@@ -12,7 +12,7 @@
   gap: 8px;
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1.5px dashed var(--line-soft);
+  border-bottom: 1px solid var(--line-faint);
 }
 
 .date-picker__nav {
@@ -22,32 +22,32 @@
   height: 32px;
   flex: 0 0 auto;
   padding: 0;
-  color: var(--ink);
+  color: var(--ink-soft);
   background: var(--sheet);
-  border: 1.5px solid var(--ink);
-  border-radius: 3px 9px 3px 3px;
-  box-shadow: 2px 2px 0 var(--shadow);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px 9px 4px 4px;
   transition:
     background-color 0.16s ease,
-    transform 0.16s ease,
-    box-shadow 0.16s ease;
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
 }
 
 .date-picker__nav:hover {
-  background: var(--butter);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--shadow);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  transform: translateY(-1px);
 }
 
 .date-picker__nav:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--shadow);
+  transform: translateY(0);
 }
 
 .date-picker__month {
   min-width: 0;
   font-family: var(--font-display);
-  font-size: 1.14rem;
+  font-size: 1.12rem;
   font-style: italic;
   font-weight: 600;
   font-variation-settings: "opsz" 48;
@@ -67,7 +67,7 @@
 .date-picker__weekdays {
   margin-bottom: 5px;
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.52rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.1em;
@@ -88,32 +88,30 @@
   height: 36px;
   padding: 0;
   font-family: var(--font-body);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--ink);
-  background: var(--sheet);
-  border: 1.5px solid var(--line-soft);
-  border-radius: 3px 9px 3px 3px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px 9px 4px 4px;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    color 0.15s ease;
 }
 
 .date-cell:hover {
-  background: var(--butter-soft);
-  border-color: var(--ink);
-  transform: translateY(-1px);
+  color: var(--ink);
+  background: var(--sheet);
+  border-color: var(--line-soft);
 }
 
 .date-cell[data-today="true"] {
-  color: var(--accent-strong);
+  color: var(--accent);
   background: var(--accent-soft);
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
 .date-cell[data-today="true"]::after {
@@ -132,9 +130,7 @@
 .date-cell[data-selected="true"]:hover {
   color: var(--on-accent);
   background: var(--accent);
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 var(--shadow);
-  transform: translate(-1px, -1px);
+  border-color: var(--accent);
 }
 
 .date-cell[data-selected="true"]::after {
@@ -146,7 +142,7 @@
   justify-content: flex-end;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1.5px dashed var(--line-soft);
+  border-top: 1px solid var(--line-faint);
 }
 
 .date-picker__clear {
@@ -155,21 +151,23 @@
   gap: 5px;
   padding: 4px 1px;
   font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: 0.56rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--accent-strong);
+  color: var(--accent);
   background: transparent;
   border: 0;
-  border-bottom: 1.5px solid currentColor;
+  border-bottom: 1px solid transparent;
   transition:
     color 0.16s ease,
-    gap 0.16s ease;
+    gap 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .date-picker__clear:hover {
   gap: 8px;
-  color: var(--ink);
+  color: var(--accent-strong);
+  border-bottom-color: currentColor;
 }

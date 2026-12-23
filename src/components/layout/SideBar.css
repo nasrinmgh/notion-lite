@@ -16,11 +16,10 @@
   color: var(--rail-ink);
   background-color: var(--rail-bg);
   background-image:
-    radial-gradient(circle at 8% 4%, rgba(255, 122, 85, 0.16), transparent 11rem),
-    radial-gradient(circle at 100% 60%, rgba(232, 189, 85, 0.08), transparent 15rem),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 22%);
-  border-right: 1.5px solid var(--rail-line-strong);
-  box-shadow: 10px 0 30px rgba(8, 13, 10, 0.14);
+    radial-gradient(circle at 0% 0%, rgba(122, 184, 177, 0.11), transparent 16rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 26%);
+  border-right: 1px solid var(--rail-line);
+  box-shadow: 12px 0 36px rgba(5, 10, 9, 0.14);
   scrollbar-width: thin;
   scrollbar-color: var(--rail-line-strong) transparent;
 }
@@ -43,11 +42,11 @@
   bottom: 30px;
   padding-right: 1px;
   font-family: var(--font-mono);
-  font-size: 0.5rem;
-  font-weight: 500;
+  font-size: 0.49rem;
+  font-weight: 400;
   letter-spacing: 0.26em;
   line-height: 1;
-  color: rgba(247, 239, 223, 0.26);
+  color: rgba(243, 239, 229, 0.24);
   writing-mode: vertical-rl;
   pointer-events: none;
 }
@@ -76,25 +75,24 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   flex: 0 0 auto;
   padding: 0 6px;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-weight: 700;
   font-style: italic;
   line-height: 1;
-  color: #1b2620;
-  background: var(--butter);
-  border: 1.5px solid var(--rail-ink);
+  color: #17211e;
+  background: #f3efe5;
   border-radius: 50% 50% 4px 50%;
-  box-shadow: 3px 3px 0 var(--rail-accent);
-  transform: rotate(-4deg);
+  box-shadow: 2px 2px 0 var(--rail-accent);
+  transform: rotate(-3deg);
 }
 
 .rail__monogram span:last-child {
-  color: var(--accent);
+  color: #a85434;
   transform: translateY(3px);
 }
 
@@ -104,7 +102,7 @@
 
 .rail__brand-copy h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  font-size: clamp(1.42rem, 2vw, 1.68rem);
   font-weight: 600;
   font-variation-settings: "opsz" 60;
   line-height: 1;
@@ -116,7 +114,7 @@
 .rail__brand-copy p {
   margin-top: 5px;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -133,17 +131,17 @@
   padding: 0;
   color: var(--rail-ink);
   background: transparent;
-  border: 1.5px solid var(--rail-line-strong);
-  border-radius: 4px;
+  border: 1px solid var(--rail-line-strong);
+  border-radius: 4px 11px 4px 4px;
   transition:
     background-color 0.18s ease,
-    color 0.18s ease,
+    border-color 0.18s ease,
     transform 0.18s ease;
 }
 
 .rail__close:hover {
-  color: #1b2620;
-  background: var(--butter);
+  background: rgba(243, 239, 229, 0.09);
+  border-color: var(--rail-ink);
   transform: rotate(4deg);
 }
 
@@ -154,8 +152,8 @@
   margin: 20px 0 22px;
   padding-right: 10px;
   font-family: var(--font-mono);
-  font-size: 0.55rem;
-  font-weight: 500;
+  font-size: 0.54rem;
+  font-weight: 400;
   letter-spacing: 0.16em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -175,7 +173,7 @@
 
 .rail__label {
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.57rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   line-height: 1.4;
@@ -186,7 +184,7 @@
 .rail__list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin-top: 11px;
 }
 
@@ -196,46 +194,44 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 11px 10px 11px 9px;
+  padding: 10px 10px 10px 9px;
   color: var(--rail-ink);
   text-align: left;
   background: transparent;
-  border: 1.5px solid transparent;
-  border-radius: 4px 16px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 5px 14px 5px 5px;
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
     color 0.18s ease,
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
+    transform 0.18s ease;
 }
 
 .rail__link:hover {
-  background: rgba(247, 239, 223, 0.07);
+  background: rgba(243, 239, 229, 0.055);
   border-color: var(--rail-line);
   transform: translateX(2px);
 }
 
 .rail__link.is-active {
-  color: #1b2620;
-  background: var(--butter);
-  border-color: #1b2620;
-  box-shadow: 4px 4px 0 var(--rail-accent);
-  transform: translate(-2px, -2px);
+  color: var(--rail-ink);
+  background: rgba(243, 239, 229, 0.09);
+  border-color: var(--rail-line-strong);
+  box-shadow: inset 2px 0 0 var(--rail-accent);
 }
 
 .rail__link-number {
   align-self: flex-start;
   margin-top: 2px;
   font-family: var(--font-mono);
-  font-size: 0.53rem;
-  font-weight: 500;
+  font-size: 0.52rem;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--rail-muted);
 }
 
 .rail__link.is-active .rail__link-number {
-  color: rgba(27, 38, 32, 0.6);
+  color: var(--rail-accent);
 }
 
 .rail__link-icon {
@@ -245,22 +241,24 @@
   height: 34px;
   flex: 0 0 auto;
   color: inherit;
-  background: rgba(247, 239, 223, 0.06);
-  border: 1.5px solid var(--rail-line);
+  background: rgba(243, 239, 229, 0.045);
+  border: 1px solid var(--rail-line);
   border-radius: 50%;
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
+    color 0.18s ease,
     transform 0.18s ease;
 }
 
 .rail__link:hover .rail__link-icon {
-  transform: rotate(-8deg);
+  transform: rotate(-6deg);
 }
 
 .rail__link.is-active .rail__link-icon {
+  color: var(--rail-bg);
   background: var(--rail-ink);
-  border-color: #1b2620;
+  border-color: transparent;
 }
 
 .rail__link-copy {
@@ -272,27 +270,28 @@
 
 .rail__link-copy strong {
   font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
 .rail__link-copy small {
   margin-top: 4px;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--rail-muted);
 }
 
 .rail__link.is-active .rail__link-copy small {
-  color: rgba(27, 38, 32, 0.68);
+  color: rgba(243, 239, 229, 0.66);
 }
 
 .rail__link-arrow {
   margin-left: auto;
   flex: 0 0 auto;
+  color: var(--rail-accent);
   opacity: 0;
   transform: translate(-4px, 4px);
   transition:
@@ -311,28 +310,26 @@
   position: relative;
   margin: 28px 10px 24px 0;
   padding: 16px 14px 14px 18px;
-  background: rgba(247, 239, 223, 0.05);
-  border: 1px dashed var(--rail-line-strong);
-  border-radius: 2px 14px 2px 2px;
+  background: rgba(243, 239, 229, 0.04);
+  border: 1px solid var(--rail-line);
+  border-radius: 4px 14px 4px 4px;
 }
 
 .rail__motto::before {
   content: "";
   position: absolute;
-  top: -7px;
-  left: 24px;
-  width: 48px;
-  height: 13px;
+  top: -1px;
+  left: 16px;
+  width: 26px;
+  height: 2px;
   background: var(--rail-accent);
-  opacity: 0.72;
-  transform: rotate(-2deg);
 }
 
 .rail__motto-mark {
   display: block;
   height: 18px;
   font-family: var(--font-display);
-  font-size: 2.3rem;
+  font-size: 2.2rem;
   font-style: italic;
   line-height: 0.9;
   color: var(--rail-accent);
@@ -341,11 +338,11 @@
 .rail__motto p {
   margin-top: 5px;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-style: italic;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: var(--rail-ink);
 }
 
@@ -353,9 +350,9 @@
   display: block;
   margin-top: 9px;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--rail-muted);
@@ -385,12 +382,12 @@
 .rail__badge {
   padding: 2px 6px;
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.5rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--rail-accent);
   border: 1px solid var(--rail-line-strong);
-  border-radius: 2px;
+  border-radius: 2px 6px 2px 2px;
 }
 
 .rail__backup {
@@ -408,9 +405,9 @@
   padding: 9px 8px;
   color: var(--rail-ink);
   text-align: left;
-  background: rgba(247, 239, 223, 0.045);
-  border: 1.5px solid var(--rail-line);
-  border-radius: 4px 12px 4px 4px;
+  background: rgba(243, 239, 229, 0.035);
+  border: 1px solid var(--rail-line);
+  border-radius: 4px 11px 4px 4px;
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
@@ -419,11 +416,9 @@
 }
 
 .rail__tool:hover {
-  color: #1b2620;
-  background: var(--butter);
-  border-color: #1b2620;
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--rail-accent);
+  background: rgba(243, 239, 229, 0.09);
+  border-color: var(--rail-line-strong);
+  transform: translateY(-1px);
 }
 
 .rail__tool-icon {
@@ -437,7 +432,7 @@
 }
 
 .rail__tool:hover .rail__tool-icon {
-  border-color: rgba(27, 38, 32, 0.5);
+  border-color: var(--rail-ink);
 }
 
 .rail__tool-copy {
@@ -448,15 +443,15 @@
 }
 
 .rail__tool-copy strong {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
 .rail__tool-copy small {
   margin-top: 3px;
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 0.49rem;
+  font-size: 0.48rem;
   letter-spacing: 0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -464,7 +459,7 @@
 }
 
 .rail__tool:hover .rail__tool-copy small {
-  color: rgba(27, 38, 32, 0.68);
+  color: rgba(243, 239, 229, 0.72);
 }
 
 .rail__appearance {
@@ -485,7 +480,7 @@
 
 .rail__appearance-copy strong {
   font-family: var(--font-display);
-  font-size: 1.03rem;
+  font-size: 1rem;
   font-style: italic;
   font-weight: 500;
   line-height: 1.1;
@@ -496,10 +491,10 @@
 .rail__foot {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.53rem;
+  font-size: 0.51rem;
   line-height: 1.6;
   letter-spacing: 0.04em;
-  color: rgba(247, 239, 223, 0.48);
+  color: rgba(243, 239, 229, 0.44);
 }
 
 /* --------------------------------------------------------------------------
@@ -539,7 +534,7 @@
     width: 100%;
     height: 100%;
     padding: 0;
-    background: rgba(7, 12, 9, 0.66);
+    background: rgba(7, 12, 9, 0.62);
     border: 0;
     opacity: 0;
     visibility: hidden;

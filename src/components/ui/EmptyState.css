@@ -5,13 +5,13 @@
   align-items: center;
   width: 100%;
   margin-top: 10px;
-  padding: 52px 24px 58px;
+  padding: 52px 24px 56px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 44%, var(--glow-accent) 0, transparent 15rem),
+    radial-gradient(circle at 50% 42%, var(--glow-accent) 0, transparent 16rem),
     var(--sheet);
-  border: 2px dashed var(--line-strong);
-  border-radius: 4px 26px 4px 4px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px 24px 8px 8px;
   animation: rise-in 0.45s 0.08s cubic-bezier(0.22, 0.78, 0.3, 1) both;
 }
 
@@ -19,23 +19,24 @@
 .empty-state::after {
   content: "";
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-color: var(--accent);
   border-style: solid;
+  opacity: 0.7;
   pointer-events: none;
 }
 
 .empty-state::before {
-  top: 12px;
-  left: 12px;
-  border-width: 2px 0 0 2px;
+  top: 13px;
+  left: 13px;
+  border-width: 1.5px 0 0 1.5px;
 }
 
 .empty-state::after {
-  right: 12px;
-  bottom: 12px;
-  border-width: 0 2px 2px 0;
+  right: 13px;
+  bottom: 13px;
+  border-width: 0 1.5px 1.5px 0;
 }
 
 .empty-state__art {
@@ -49,12 +50,11 @@
   position: absolute;
   top: 10px;
   right: 12px;
-  width: 68px;
-  height: 68px;
-  background: var(--butter);
-  border: 2px solid var(--ink);
+  width: 66px;
+  height: 66px;
+  background: var(--clay-soft);
+  border: 1px solid color-mix(in srgb, var(--clay) 42%, transparent);
   border-radius: 50%;
-  opacity: 0.95;
 }
 
 .empty-state__sheet {
@@ -67,9 +67,9 @@
   height: 106px;
   color: var(--ink);
   background: var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: 3px 16px 3px 3px;
-  box-shadow: 7px 7px 0 var(--accent);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px 15px 3px 3px;
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 26%, transparent);
   transform: rotate(-6deg);
   transition: transform 0.3s cubic-bezier(0.22, 0.78, 0.3, 1);
 }
@@ -82,7 +82,7 @@
   position: absolute;
   height: 2px;
   background: var(--ink);
-  opacity: 0.65;
+  opacity: 0.5;
   transform-origin: left center;
 }
 
@@ -111,20 +111,20 @@
   position: absolute;
   top: 0;
   left: 8px;
-  font-size: 1.3rem;
+  font-size: 1.24rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--clay);
   transform: rotate(-10deg);
 }
 
 .empty-state__title {
   max-width: 22ch;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
   font-weight: 600;
   font-variation-settings: "opsz" 60;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -132,8 +132,8 @@
 .empty-state__message {
   max-width: 42ch;
   margin-top: 10px;
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 0.96rem;
+  line-height: 1.62;
   color: var(--ink-soft);
   text-wrap: pretty;
 }

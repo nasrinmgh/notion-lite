@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bear's catch - a growing baby bear with one fish per completed note
+   Bear's catch — a growing baby bear with one fish per completed note
    ========================================================================== */
 
 .bear-catch {
@@ -8,9 +8,9 @@
   margin-bottom: 24px;
   overflow: hidden;
   background: var(--sheet);
-  border: 2px solid var(--ink);
-  border-radius: 4px 24px 4px 4px;
-  box-shadow: 5px 5px 0 var(--shadow);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px 24px 8px 8px;
+  box-shadow: var(--elev-1);
   animation: rise-in 0.44s 0.08s cubic-bezier(0.22, 0.78, 0.3, 1) both;
 }
 
@@ -25,14 +25,14 @@
   padding: 28px 20px 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 18%, var(--glow-accent) 0, transparent 12rem),
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--clay) 14%, transparent) 0, transparent 12rem),
     linear-gradient(
       180deg,
-      var(--butter-soft) 0%,
-      var(--sheet-2) 54%,
-      var(--sky-soft) 100%
+      color-mix(in srgb, var(--accent-soft) 70%, var(--sheet)) 0%,
+      var(--sheet-2) 56%,
+      color-mix(in srgb, var(--accent) 13%, var(--sheet-2)) 100%
     );
-  border-right: 1.5px solid var(--line-soft);
+  border-right: 1px solid var(--line-faint);
   isolation: isolate;
 }
 
@@ -41,12 +41,11 @@
   top: 30px;
   right: 28px;
   z-index: 0;
-  width: 96px;
-  height: 96px;
-  background: var(--butter);
-  border: 1.5px solid var(--ink);
+  width: 84px;
+  height: 84px;
+  background: color-mix(in srgb, var(--clay) 16%, var(--sheet));
+  border: 1px solid color-mix(in srgb, var(--clay) 32%, transparent);
   border-radius: 50%;
-  opacity: 0.85;
 }
 
 .bear-stage__water {
@@ -64,8 +63,8 @@
       var(--line-faint) 13px,
       var(--line-faint) 14px
     ),
-    var(--sky-soft);
-  border-top: 1.5px solid var(--line-soft);
+    color-mix(in srgb, var(--accent) 11%, var(--sheet-2));
+  border-top: 1px solid var(--line-faint);
 }
 
 .bear-stage__badge {
@@ -75,16 +74,16 @@
   z-index: 3;
   padding: 4px 10px;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.55rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--ink-soft);
   background: var(--sheet);
-  border: 1.5px solid var(--ink);
-  border-radius: 2px 9px 2px 2px;
-  box-shadow: 2px 2px 0 var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  box-shadow: var(--elev-1);
 }
 
 .bear-stage__bear {
@@ -319,16 +318,16 @@
   justify-content: space-between;
   gap: 14px;
   padding-bottom: 14px;
-  border-bottom: 1.5px dashed var(--line-soft);
+  border-bottom: 1px solid var(--line-faint);
 }
 
 .bear-catch__head h2 {
   margin-top: 7px;
   font-family: var(--font-display);
-  font-size: clamp(1.58rem, 2.5vw, 2rem);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   font-weight: 600;
   font-variation-settings: "opsz" 60;
-  line-height: 1.05;
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
@@ -336,25 +335,24 @@
 .bear-catch__count {
   flex: 0 0 auto;
   margin-top: 2px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--on-accent);
-  background: var(--accent);
-  border: 1.5px solid var(--ink);
-  border-radius: 2px 9px 2px 2px;
-  box-shadow: 2px 2px 0 var(--shadow);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 999px;
 }
 
 .bear-catch__copy {
   margin-top: 14px;
-  font-size: 0.95rem;
-  line-height: 1.58;
+  font-size: 0.93rem;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
@@ -367,8 +365,8 @@
   background:
     radial-gradient(circle at 12% 18%, var(--glow-sage) 0, transparent 8rem),
     var(--sheet-2);
-  border: 1.5px dashed var(--line-faint);
-  border-radius: 3px 14px 3px 3px;
+  border: 1px dashed var(--line-soft);
+  border-radius: 4px 14px 4px 4px;
 }
 
 .bear-catch__pond.is-empty {
@@ -379,7 +377,7 @@
 .bear-catch__empty {
   max-width: 38ch;
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-style: italic;
   line-height: 1.5;
   color: var(--ink-soft);
@@ -409,29 +407,29 @@
 }
 
 .fish-token[data-tone="0"] {
-  --fish-body: #83b8ce;
-  --fish-fin: #3e6e86;
+  --fish-body: #7fa8b5;
+  --fish-fin: #3f6878;
 }
 
 .fish-token[data-tone="1"] {
-  --fish-body: #ff8a68;
-  --fish-fin: #e8bd55;
+  --fish-body: #cf8a6c;
+  --fish-fin: #a85434;
 }
 
 .fish-token[data-tone="2"] {
-  --fish-body: #e8bd55;
-  --fish-fin: #ff7955;
+  --fish-body: #d0aa6c;
+  --fish-fin: #9a7437;
 }
 
 .fish-token[data-tone="3"] {
-  --fish-body: #9dbb96;
-  --fish-fin: #628168;
+  --fish-body: #8fb39d;
+  --fish-fin: #587a66;
 }
 
 .fish-token__body,
 .fish-token__tail,
 .fish-token__fin {
-  stroke: #1b2620;
+  stroke: #1c2825;
   stroke-width: 3;
 }
 
@@ -452,11 +450,11 @@
 }
 
 .fish-token__eye {
-  fill: #1b2620;
+  fill: #1c2825;
 }
 
 .fish-token__smile {
-  stroke: #1b2620;
+  stroke: #1c2825;
   stroke-width: 2.4;
 }
 
@@ -464,11 +462,11 @@
   margin-top: 14px;
   padding-top: 12px;
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-style: italic;
   line-height: 1.45;
   color: var(--ink-soft);
-  border-top: 1.5px dashed var(--line-soft);
+  border-top: 1px solid var(--line-faint);
 }
 
 @keyframes pond-fish-tail {
@@ -499,7 +497,7 @@
   .bear-stage {
     min-height: calc(190px + var(--bear-growth, 0) * 10px);
     border-right: 0;
-    border-bottom: 1.5px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-faint);
   }
 }
 
@@ -512,8 +510,8 @@
   .bear-stage__sun {
     top: 22px;
     right: 18px;
-    width: 76px;
-    height: 76px;
+    width: 72px;
+    height: 72px;
   }
 
   .bear-stage__badge {

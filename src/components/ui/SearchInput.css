@@ -3,44 +3,45 @@
   align-items: center;
   gap: 13px;
   min-width: 0;
-  min-height: 64px;
+  min-height: 60px;
   padding: 9px 16px 9px 11px;
   background: var(--sheet);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line-soft);
   border-radius: 4px 18px 4px 4px;
-  box-shadow: 5px 5px 0 var(--shadow);
+  box-shadow: var(--elev-1);
   cursor: text;
   transition:
-    transform 0.18s ease,
+    border-color 0.18s ease,
     box-shadow 0.18s ease,
     background-color 0.2s ease;
 }
 
 .search-field:hover {
-  background: var(--sheet);
+  border-color: var(--line-strong);
 }
 
 .search-field:focus-within {
-  background: var(--sheet);
-  box-shadow: 5px 5px 0 var(--accent);
-  transform: translate(-1px, -1px);
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    var(--elev-1);
 }
 
 .search-field__icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex: 0 0 auto;
-  color: #1b2620;
-  background: var(--butter);
-  border: 1.5px solid #1b2620;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   border-radius: 50% 50% 4px 50%;
   transition: transform 0.2s ease;
 }
 
 .search-field:focus-within .search-field__icon {
-  transform: rotate(-8deg);
+  transform: rotate(-6deg);
 }
 
 .search-field__body {
@@ -54,7 +55,7 @@
 
 .search-field__label {
   font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: 0.56rem;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.15em;
@@ -69,7 +70,7 @@
   height: 25px;
   padding: 0;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink);
@@ -81,7 +82,7 @@
 
 .search-field__input::placeholder {
   color: var(--ink-faint);
-  opacity: 0.82;
+  opacity: 0.86;
 }
 
 .search-field__input:focus-visible {
@@ -90,7 +91,7 @@
 
 @media (max-width: 520px) {
   .search-field {
-    min-height: 58px;
+    min-height: 56px;
     padding: 8px 14px 8px 9px;
   }
 

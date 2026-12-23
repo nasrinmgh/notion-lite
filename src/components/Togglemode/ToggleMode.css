@@ -19,13 +19,12 @@
   display: block;
   width: 58px;
   height: 30px;
-  background: rgba(247, 239, 223, 0.08);
-  border: 1.5px solid var(--rail-line-strong);
+  background: rgba(243, 239, 229, 0.07);
+  border: 1px solid var(--rail-line-strong);
   border-radius: 999px;
   transition:
     background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+    border-color 0.22s ease;
 }
 
 .theme-switch:hover .theme-switch__track {
@@ -33,7 +32,7 @@
 }
 
 .theme-switch__input:focus-visible + .theme-switch__track {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--rail-accent);
   outline-offset: 3px;
 }
 
@@ -42,12 +41,10 @@
   top: 2px;
   left: 2px;
   z-index: 2;
-  width: 23px;
-  height: 23px;
-  background: var(--butter);
-  border: 1px solid #1b2620;
+  width: 24px;
+  height: 24px;
+  background: #f3efe5;
   border-radius: 50%;
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
   transition:
     transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1),
     background-color 0.22s ease;
@@ -70,27 +67,27 @@
 }
 
 .theme-switch__icon--sun {
-  left: 3px;
-  color: #1b2620;
+  left: 4px;
+  color: #13221f;
 }
 
 .theme-switch__icon--moon {
-  right: 3px;
+  right: 4px;
   color: var(--rail-muted);
 }
 
 .theme-switch__input:checked + .theme-switch__track .theme-switch__knob {
-  background: var(--accent);
+  background: var(--rail-accent);
   transform: translateX(28px);
 }
 
 .theme-switch__input:checked + .theme-switch__track .theme-switch__icon--sun {
   color: var(--rail-muted);
-  opacity: 0.65;
+  opacity: 0.6;
   transform: translateY(-50%) rotate(-30deg);
 }
 
 .theme-switch__input:checked + .theme-switch__track .theme-switch__icon--moon {
-  color: #1b120c;
+  color: #13221f;
   transform: translateY(-50%) rotate(10deg);
 }

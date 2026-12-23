@@ -1,22 +1,22 @@
-/* Shared primary action — a letterpress ticket with a hard offset shadow */
+/* Shared primary action — a confident ink-and-petrol button */
 .action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 52px;
+  min-height: 50px;
   padding: 0 24px;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.015em;
   white-space: nowrap;
   color: var(--on-accent);
   background: var(--accent);
-  border: 2px solid var(--ink);
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 70%, transparent);
   border-radius: 4px 16px 4px 4px;
-  box-shadow: 5px 5px 0 var(--shadow);
+  box-shadow: var(--elev-1);
   transition:
     transform 0.16s ease,
     box-shadow 0.16s ease,
@@ -26,13 +26,13 @@
 
 .action-btn:hover {
   background: var(--accent-strong);
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--shadow);
+  transform: translateY(-1px);
+  box-shadow: var(--elev-2);
 }
 
 .action-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--shadow);
+  transform: translateY(0);
+  box-shadow: var(--elev-1);
 }
 
 .action-btn svg {

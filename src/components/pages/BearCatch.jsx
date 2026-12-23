@@ -25,7 +25,7 @@ const BearIllustration = ({ hasFish }) => (
       cy="320"
       rx="96"
       ry="13"
-      fill="#1b2620"
+      fill="var(--bear-line)"
       opacity="0.16"
     />
 
@@ -36,8 +36,8 @@ const BearIllustration = ({ hasFish }) => (
         cy="230"
         rx="88"
         ry="80"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="6"
       />
       <ellipse
@@ -45,8 +45,8 @@ const BearIllustration = ({ hasFish }) => (
         cy="242"
         rx="54"
         ry="54"
-        fill="#f7e7bc"
-        stroke="#1b2620"
+        fill="var(--bear-belly)"
+        stroke="var(--bear-line)"
         strokeWidth="4"
       />
 
@@ -56,28 +56,28 @@ const BearIllustration = ({ hasFish }) => (
         cy="294"
         rx="34"
         ry="19"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="5"
       />
-      <ellipse cx="109" cy="294" rx="18" ry="9" fill="#f7e7bc" />
-      <circle cx="98" cy="286" r="3.2" fill="#1b2620" opacity="0.7" />
-      <circle cx="107" cy="282" r="3.2" fill="#1b2620" opacity="0.7" />
-      <circle cx="116" cy="286" r="3.2" fill="#1b2620" opacity="0.7" />
+      <ellipse cx="109" cy="294" rx="18" ry="9" fill="var(--bear-belly)" />
+      <circle cx="98" cy="286" r="3.2" fill="var(--bear-line)" opacity="0.7" />
+      <circle cx="107" cy="282" r="3.2" fill="var(--bear-line)" opacity="0.7" />
+      <circle cx="116" cy="286" r="3.2" fill="var(--bear-line)" opacity="0.7" />
 
       <ellipse
         cx="205"
         cy="294"
         rx="34"
         ry="19"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="5"
       />
-      <ellipse cx="211" cy="294" rx="18" ry="9" fill="#f7e7bc" />
-      <circle cx="204" cy="286" r="3.2" fill="#1b2620" opacity="0.7" />
-      <circle cx="213" cy="282" r="3.2" fill="#1b2620" opacity="0.7" />
-      <circle cx="222" cy="286" r="3.2" fill="#1b2620" opacity="0.7" />
+      <ellipse cx="211" cy="294" rx="18" ry="9" fill="var(--bear-belly)" />
+      <circle cx="204" cy="286" r="3.2" fill="var(--bear-line)" opacity="0.7" />
+      <circle cx="213" cy="282" r="3.2" fill="var(--bear-line)" opacity="0.7" />
+      <circle cx="222" cy="286" r="3.2" fill="var(--bear-line)" opacity="0.7" />
 
       {/* Arms */}
       <ellipse
@@ -86,8 +86,8 @@ const BearIllustration = ({ hasFish }) => (
         rx="25"
         ry="42"
         transform="rotate(30 89 218)"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="5"
       />
       <ellipse
@@ -96,8 +96,8 @@ const BearIllustration = ({ hasFish }) => (
         rx="25"
         ry="42"
         transform="rotate(-30 231 218)"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="5"
       />
 
@@ -107,15 +107,15 @@ const BearIllustration = ({ hasFish }) => (
           <path
             className="bear-fish__tail"
             d="M198 236 L231 211 L225 236 L231 261 Z"
-            fill="#ff7955"
-            stroke="#1b2620"
+            fill="var(--clay-strong)"
+            stroke="var(--bear-line)"
             strokeWidth="5"
             strokeLinejoin="round"
           />
           <path
             d="M143 222 Q160 199 181 221 Z"
-            fill="#e8bd55"
-            stroke="#1b2620"
+            fill="var(--butter)"
+            stroke="var(--bear-line)"
             strokeWidth="5"
             strokeLinejoin="round"
           />
@@ -124,31 +124,31 @@ const BearIllustration = ({ hasFish }) => (
             cy="236"
             rx="44"
             ry="23"
-            fill="#ff8a68"
-            stroke="#1b2620"
+            fill="var(--clay)"
+            stroke="var(--bear-line)"
             strokeWidth="5"
           />
           <path
             d="M130 245 Q160 254 192 243"
             fill="none"
-            stroke="#ffd8cd"
+            stroke="var(--clay-soft)"
             strokeWidth="4"
             strokeLinecap="round"
           />
           <path
             d="M149 226 Q155 236 149 245"
             fill="none"
-            stroke="#1b2620"
+            stroke="var(--bear-line)"
             strokeWidth="3"
             strokeLinecap="round"
             opacity="0.65"
           />
-          <circle cx="139" cy="231" r="4.5" fill="#1b2620" />
-          <circle cx="137.5" cy="229.5" r="1.5" fill="#fffaf0" />
+          <circle cx="139" cy="231" r="4.5" fill="var(--bear-line)" />
+          <circle cx="137.5" cy="229.5" r="1.5" fill="var(--bear-muzzle)" />
           <path
             d="M127 239 Q132 243 137 240"
             fill="none"
-            stroke="#1b2620"
+            stroke="var(--bear-line)"
             strokeWidth="3"
             strokeLinecap="round"
           />
@@ -161,21 +161,21 @@ const BearIllustration = ({ hasFish }) => (
         cy="245"
         rx="20"
         ry="17"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="5"
       />
-      <ellipse cx="121" cy="248" rx="8" ry="5" fill="#f7e7bc" />
+      <ellipse cx="121" cy="248" rx="8" ry="5" fill="var(--bear-belly)" />
       <ellipse
         cx="199"
         cy="245"
         rx="20"
         ry="17"
-        fill="#d9a86c"
-        stroke="#1b2620"
+        fill="var(--bear-fur)"
+        stroke="var(--bear-line)"
         strokeWidth="5"
       />
-      <ellipse cx="199" cy="248" rx="8" ry="5" fill="#f7e7bc" />
+      <ellipse cx="199" cy="248" rx="8" ry="5" fill="var(--bear-belly)" />
     </g>
 
     <g className="bear-head-group">
@@ -185,22 +185,22 @@ const BearIllustration = ({ hasFish }) => (
           cx="98"
           cy="76"
           r="28"
-          fill="#d9a86c"
-          stroke="#1b2620"
+          fill="var(--bear-fur)"
+          stroke="var(--bear-line)"
           strokeWidth="5"
         />
-        <circle cx="98" cy="76" r="14" fill="#f4c9b8" />
+        <circle cx="98" cy="76" r="14" fill="var(--bear-ear)" />
       </g>
       <g className="bear-ear bear-ear--right">
         <circle
           cx="222"
           cy="76"
           r="28"
-          fill="#d9a86c"
-          stroke="#1b2620"
+          fill="var(--bear-fur)"
+          stroke="var(--bear-line)"
           strokeWidth="5"
         />
-        <circle cx="222" cy="76" r="14" fill="#f4c9b8" />
+        <circle cx="222" cy="76" r="14" fill="var(--bear-ear)" />
       </g>
 
       {/* Head */}
@@ -208,12 +208,12 @@ const BearIllustration = ({ hasFish }) => (
         cx="160"
         cy="116"
         r="68"
-        fill="#dfb178"
-        stroke="#1b2620"
+        fill="var(--bear-fur-light)"
+        stroke="var(--bear-line)"
         strokeWidth="6"
       />
-      <circle cx="112" cy="137" r="11" fill="#ffb39c" opacity="0.65" />
-      <circle cx="208" cy="137" r="11" fill="#ffb39c" opacity="0.65" />
+      <circle cx="112" cy="137" r="11" fill="var(--bear-cheek)" opacity="0.65" />
+      <circle cx="208" cy="137" r="11" fill="var(--bear-cheek)" opacity="0.65" />
 
       <g className="bear-muzzle">
         <ellipse
@@ -221,27 +221,27 @@ const BearIllustration = ({ hasFish }) => (
           cy="138"
           rx="35"
           ry="26"
-          fill="#fff3d9"
-          stroke="#1b2620"
+          fill="var(--bear-muzzle)"
+          stroke="var(--bear-line)"
           strokeWidth="4"
         />
-        <ellipse cx="160" cy="128" rx="12" ry="8.5" fill="#1b2620" />
+        <ellipse cx="160" cy="128" rx="12" ry="8.5" fill="var(--bear-line)" />
         <path
           d="M160 140 Q160 149 148 150 M160 140 Q160 149 172 150"
           fill="none"
-          stroke="#1b2620"
+          stroke="var(--bear-line)"
           strokeWidth="3.5"
           strokeLinecap="round"
         />
       </g>
 
       <g className="bear-eye bear-eye--left">
-        <circle cx="133" cy="111" r="6.5" fill="#1b2620" />
-        <circle cx="131.5" cy="109" r="2" fill="#fffaf0" />
+        <circle cx="133" cy="111" r="6.5" fill="var(--bear-line)" />
+        <circle cx="131.5" cy="109" r="2" fill="var(--bear-muzzle)" />
       </g>
       <g className="bear-eye bear-eye--right">
-        <circle cx="187" cy="111" r="6.5" fill="#1b2620" />
-        <circle cx="185.5" cy="109" r="2" fill="#fffaf0" />
+        <circle cx="187" cy="111" r="6.5" fill="var(--bear-line)" />
+        <circle cx="185.5" cy="109" r="2" fill="var(--bear-muzzle)" />
       </g>
     </g>
   </svg>
@@ -268,7 +268,7 @@ const FishToken = ({ tone, index }) => (
     />
     <ellipse className="fish-token__body" cx="33" cy="22" rx="23" ry="14" />
     <circle className="fish-token__eye" cx="20" cy="19" r="3.2" />
-    <circle cx="19" cy="18" r="1.1" fill="#fffaf0" />
+    <circle cx="19" cy="18" r="1.1" fill="var(--bear-muzzle)" />
     <path
       className="fish-token__smile"
       d="M16 26 Q21 29 26 26"

@@ -15,8 +15,8 @@ export default defineConfig({
         name: "Notion Lite",
         short_name: "Notion Lite",
         description: "Simple notes, checklists and deadlines.",
-        theme_color: "#19251f",
-        background_color: "#f2ebdd",
+        theme_color: "#13221f",
+        background_color: "#ecebe5",
         display: "standalone",
         start_url: "/",
         icons: [

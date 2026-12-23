@@ -1,10 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#19251f" />
-  <circle cx="300" cy="310" r="142" fill="#e8bd55" stroke="#0b120e" stroke-width="18" />
-  <polygon points="318,258 352,224 658,224 770,336 770,822 736,856 318,856" fill="#0b120e" />
-  <polygon points="292,230 326,196 632,196 744,308 744,794 710,828 292,828" fill="#f7efdf" stroke="#0b120e" stroke-width="18" stroke-linejoin="round" />
-  <polygon points="632,196 632,308 744,308" fill="#e8bd55" stroke="#0b120e" stroke-width="18" stroke-linejoin="round" />
-  <path d="M384 468 L466 548 L650 360" fill="none" stroke="#0b120e" stroke-width="88" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M384 468 L466 548 L650 360" fill="none" stroke="#ff7955" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M392 650 L664 650 M392 720 L616 720" fill="none" stroke="#19251f" stroke-width="20" stroke-linecap="round" />
+  <rect width="1024" height="1024" fill="#13221f" />
+  <circle cx="272" cy="310" r="136" fill="#d79a78" />
+  <path
+    d="M 356 222 H 650 L 772 344 V 824 Q 772 852 744 852 H 346 Q 318 852 318 824 V 262 Q 318 222 356 222 Z"
+    fill="#1d5a5b"
+    stroke="#0a1211"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 330 196 H 624 L 746 318 V 798 Q 746 826 718 826 H 320 Q 292 826 292 798 V 236 Q 292 196 330 196 Z"
+    fill="#fbfaf6"
+    stroke="#13221f"
+    stroke-width="28"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 624 196 V 298 Q 624 318 644 318 H 746 Z"
+    fill="#d79a78"
+    stroke="#13221f"
+    stroke-width="28"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 388 488 L 472 574 L 644 390"
+    fill="none"
+    stroke="#13221f"
+    stroke-width="90"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 388 488 L 472 574 L 644 390"
+    fill="none"
+    stroke="#1d5a5b"
+    stroke-width="58"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 392 668 H 650 M 392 726 H 574"
+    fill="none"
+    stroke="#65756e"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
 </svg>

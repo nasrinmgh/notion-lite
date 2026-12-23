@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Notion Lite — Paper Desk
-   Global tokens, base styles and shared editorial primitives
+   Notion Lite — Atelier Desk
+   A calm editorial system: ink, bone paper, deep petrol and a touch of clay.
    ========================================================================== */
 
 :root {
@@ -11,123 +11,167 @@
   --rail-w: clamp(236px, 21vw, 288px);
 
   /* Light desk */
-  --paper: #f2ebdd;
-  --paper-deep: #e6dcc7;
-  --sheet: #fffaf0;
-  --sheet-2: #f8f1e3;
-  --ink: #1b2620;
-  --ink-soft: #545f57;
-  --ink-faint: #7c8279;
-  --line-soft: rgba(27, 38, 32, 0.17);
-  --line-faint: rgba(27, 38, 32, 0.09);
-  --line-strong: rgba(27, 38, 32, 0.72);
+  --paper: #ecebe5;
+  --paper-deep: #dfdcd3;
+  --sheet: #fbfaf6;
+  --sheet-2: #f3f1ea;
+  --ink: #17211e;
+  --ink-soft: #4c5853;
+  --ink-faint: #65716c;
+  --line-soft: rgba(23, 33, 30, 0.14);
+  --line-faint: rgba(23, 33, 30, 0.075);
+  --line-strong: rgba(23, 33, 30, 0.48);
 
-  --accent: #d94e2b;
-  --accent-strong: #b73b1c;
-  --accent-soft: #f4c9b8;
-  --on-accent: #fff8ea;
+  /* Primary accent — deep petrol */
+  --accent: #1d5a5b;
+  --accent-strong: #144244;
+  --accent-soft: #dce9e6;
+  --on-accent: #f7fbf9;
 
-  --butter: #e8bd55;
-  --butter-soft: #f7e7bc;
-  --sage: #628168;
-  --sage-soft: #d9e4d2;
-  --sky: #3e6e86;
-  --sky-soft: #d3e3e6;
+  /* Secondary accent — muted clay, used sparingly */
+  --clay: #a85434;
+  --clay-strong: #884025;
+  --clay-soft: #f3e3d9;
 
-  --danger: #c23f26;
-  --danger-soft: #f6d3c8;
+  /* Supporting tones — reserved for status, stats and the illustration */
+  --butter: #a47b44;
+  --butter-soft: #f3ead9;
+  --sage: #567362;
+  --sage-soft: #e2ebe3;
+  --sky: #436878;
+  --sky-soft: #e2eaee;
 
-  --shadow: #1b2620;
-  --shadow-soft: rgba(27, 38, 32, 0.22);
+  --danger: #b04a38;
+  --danger-strong: #8f3829;
+  --danger-soft: #f6e1db;
 
-  --tone-todo: #7a857d;
-  --tone-todo-soft: #e8e3d7;
-  --tone-todo-ink: #3f4a43;
-  --tone-progress: #3e6e86;
-  --tone-progress-soft: #d3e3e6;
-  --tone-progress-ink: #254f63;
-  --tone-done: #628168;
-  --tone-done-soft: #d9e4d2;
-  --tone-done-ink: #37563d;
+  --shadow: #17211e;
+  --shadow-soft: rgba(23, 33, 30, 0.16);
+  --elev-1: 0 1px 2px rgba(23, 33, 30, 0.04), 0 10px 28px -18px rgba(23, 33, 30, 0.22);
+  --elev-2: 0 2px 4px rgba(23, 33, 30, 0.05), 0 18px 42px -20px rgba(23, 33, 30, 0.28);
+  --elev-3: 0 4px 10px rgba(23, 33, 30, 0.07), 0 30px 70px -28px rgba(23, 33, 30, 0.38);
 
-  --rail-bg: #19251f;
-  --rail-bg-deep: #111a15;
-  --rail-ink: #f7efdf;
-  --rail-muted: #a5b0a5;
-  --rail-line: rgba(247, 239, 223, 0.18);
-  --rail-line-strong: rgba(247, 239, 223, 0.36);
-  --rail-accent: #ff7a55;
+  --tone-todo: #7a8580;
+  --tone-todo-soft: #eceae4;
+  --tone-todo-ink: #45514c;
+  --tone-progress: #9c7435;
+  --tone-progress-soft: #f3e8d6;
+  --tone-progress-ink: #6f5222;
+  --tone-done: #4f735f;
+  --tone-done-soft: #e1ebe3;
+  --tone-done-ink: #355442;
 
-  --focus: #1e6787;
-  --overlay: rgba(15, 22, 18, 0.64);
-  --glow-accent: rgba(217, 78, 43, 0.14);
-  --glow-sage: rgba(98, 129, 104, 0.17);
-  --paper-rule: rgba(27, 38, 32, 0.035);
-  --grain-opacity: 0.055;
-  --field-bg: #fffaf0;
-  --field-ink: #1b2620;
-  --field-line: rgba(27, 38, 32, 0.3);
+  --rail-bg: #13221f;
+  --rail-bg-deep: #0c1715;
+  --rail-ink: #f3efe5;
+  --rail-muted: #9aa9a3;
+  --rail-line: rgba(243, 239, 229, 0.13);
+  --rail-line-strong: rgba(243, 239, 229, 0.25);
+  --rail-accent: #d79a78;
+
+  --focus: #1d5a5b;
+  --overlay: rgba(14, 22, 20, 0.56);
+  --glow-accent: rgba(29, 90, 91, 0.08);
+  --glow-sage: rgba(86, 115, 98, 0.06);
+  --paper-rule: rgba(23, 33, 30, 0.022);
+  --grain-opacity: 0.035;
+  --field-bg: #fbfaf6;
+  --field-ink: #17211e;
+  --field-line: rgba(23, 33, 30, 0.22);
+
+  --panel-accent: #18494a;
+  --panel-accent-ink: #f4f1e8;
+  --panel-accent-muted: rgba(244, 241, 232, 0.76);
+
+  /* Illustration palette */
+  --bear-fur: #b98f68;
+  --bear-fur-light: #d8b590;
+  --bear-belly: #f0e4d1;
+  --bear-ear: #dcb29a;
+  --bear-muzzle: #f8f1e6;
+  --bear-cheek: #e0a48c;
+  --bear-line: #1c2825;
 
   color-scheme: light;
 }
 
 html[data-theme="dark"] {
-  --paper: #101713;
-  --paper-deep: #0a100d;
-  --sheet: #18231d;
-  --sheet-2: #1e2c24;
-  --ink: #f3ecdc;
-  --ink-soft: #b2b5a6;
-  --ink-faint: #838d83;
-  --line-soft: rgba(243, 236, 220, 0.16);
-  --line-faint: rgba(243, 236, 220, 0.08);
-  --line-strong: rgba(243, 236, 220, 0.72);
+  --paper: #0f1514;
+  --paper-deep: #090e0d;
+  --sheet: #161e1c;
+  --sheet-2: #1c2724;
+  --ink: #eeeae1;
+  --ink-soft: #b0b8b2;
+  --ink-faint: #8b9690;
+  --line-soft: rgba(238, 234, 225, 0.14);
+  --line-faint: rgba(238, 234, 225, 0.075);
+  --line-strong: rgba(238, 234, 225, 0.46);
 
-  --accent: #ff7955;
-  --accent-strong: #ff9b7d;
-  --accent-soft: rgba(255, 121, 85, 0.17);
-  --on-accent: #1b110c;
+  --accent: #7ab8b1;
+  --accent-strong: #9ad1ca;
+  --accent-soft: rgba(122, 184, 177, 0.14);
+  --on-accent: #0a1a18;
 
-  --butter: #eac465;
-  --butter-soft: rgba(234, 196, 101, 0.16);
-  --sage: #9dbb96;
-  --sage-soft: rgba(157, 187, 150, 0.16);
-  --sky: #83b8ce;
-  --sky-soft: rgba(131, 184, 206, 0.16);
+  --clay: #d89674;
+  --clay-strong: #e8ad8f;
+  --clay-soft: rgba(216, 150, 116, 0.14);
 
-  --danger: #ff8267;
-  --danger-soft: rgba(255, 130, 103, 0.15);
+  --butter: #d3ae77;
+  --butter-soft: rgba(211, 174, 119, 0.14);
+  --sage: #8fb49d;
+  --sage-soft: rgba(143, 180, 157, 0.14);
+  --sky: #8bb4c4;
+  --sky-soft: rgba(139, 180, 196, 0.14);
 
-  --shadow: #040806;
-  --shadow-soft: rgba(0, 0, 0, 0.45);
+  --danger: #e68570;
+  --danger-strong: #f09c8a;
+  --danger-soft: rgba(230, 133, 112, 0.14);
 
-  --tone-todo: #9ba59c;
-  --tone-todo-soft: rgba(155, 165, 156, 0.15);
-  --tone-todo-ink: #c7cdc4;
-  --tone-progress: #83b8ce;
-  --tone-progress-soft: rgba(131, 184, 206, 0.16);
-  --tone-progress-ink: #afd5e3;
-  --tone-done: #9dbb96;
-  --tone-done-soft: rgba(157, 187, 150, 0.16);
-  --tone-done-ink: #bbd4b5;
+  --shadow: #020504;
+  --shadow-soft: rgba(0, 0, 0, 0.5);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -20px rgba(0, 0, 0, 0.7);
+  --elev-2: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 50px -24px rgba(0, 0, 0, 0.8);
+  --elev-3: 0 6px 16px rgba(0, 0, 0, 0.4), 0 36px 80px -30px rgba(0, 0, 0, 0.85);
 
-  --rail-bg: #0a100d;
-  --rail-bg-deep: #060a08;
-  --rail-ink: #f3ecdc;
-  --rail-muted: #9ca69c;
-  --rail-line: rgba(243, 236, 220, 0.16);
-  --rail-line-strong: rgba(243, 236, 220, 0.34);
-  --rail-accent: #ff7955;
+  --tone-todo: #9ba5a0;
+  --tone-todo-soft: rgba(155, 165, 160, 0.13);
+  --tone-todo-ink: #c7cfca;
+  --tone-progress: #d3a55e;
+  --tone-progress-soft: rgba(211, 165, 94, 0.14);
+  --tone-progress-ink: #e7c58f;
+  --tone-done: #85b096;
+  --tone-done-soft: rgba(133, 176, 150, 0.14);
+  --tone-done-ink: #afd3bc;
 
-  --focus: #eac465;
-  --overlay: rgba(2, 5, 3, 0.8);
-  --glow-accent: rgba(255, 121, 85, 0.1);
-  --glow-sage: rgba(157, 187, 150, 0.085);
-  --paper-rule: rgba(243, 236, 220, 0.028);
-  --grain-opacity: 0.075;
-  --field-bg: #101713;
-  --field-ink: #f3ecdc;
-  --field-line: rgba(243, 236, 220, 0.28);
+  --rail-bg: #0b1312;
+  --rail-bg-deep: #060c0b;
+  --rail-ink: #eeeae1;
+  --rail-muted: #94a39d;
+  --rail-line: rgba(238, 234, 225, 0.12);
+  --rail-line-strong: rgba(238, 234, 225, 0.24);
+  --rail-accent: #e0a080;
+
+  --focus: #7ab8b1;
+  --overlay: rgba(2, 6, 5, 0.76);
+  --glow-accent: rgba(122, 184, 177, 0.07);
+  --glow-sage: rgba(143, 180, 157, 0.05);
+  --paper-rule: rgba(238, 234, 225, 0.018);
+  --grain-opacity: 0.055;
+  --field-bg: #0f1514;
+  --field-ink: #eeeae1;
+  --field-line: rgba(238, 234, 225, 0.22);
+
+  --panel-accent: #17403f;
+  --panel-accent-ink: #f2efe6;
+  --panel-accent-muted: rgba(242, 239, 230, 0.74);
+
+  --bear-fur: #c39a72;
+  --bear-fur-light: #dcbc98;
+  --bear-belly: #eadcc7;
+  --bear-ear: #d9ad95;
+  --bear-muzzle: #f4ece0;
+  --bear-cheek: #d99f88;
+  --bear-line: #14201d;
 
   color-scheme: dark;
 }
@@ -156,8 +200,8 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    radial-gradient(circle at 8% 4%, var(--glow-accent) 0, transparent 26rem),
-    radial-gradient(circle at 96% 90%, var(--glow-sage) 0, transparent 30rem),
+    radial-gradient(circle at 6% 0%, var(--glow-accent) 0, transparent 30rem),
+    radial-gradient(circle at 98% 100%, var(--glow-sage) 0, transparent 32rem),
     repeating-linear-gradient(
       0deg,
       transparent 0,
@@ -172,7 +216,7 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* A sheet of analogue grain sits over the whole interface. */
+/* A quiet sheet of paper grain sits over the whole interface. */
 body::after {
   content: "";
   position: fixed;
@@ -229,7 +273,7 @@ svg {
 
 :focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* --------------------------------------------------------------------------
@@ -254,18 +298,18 @@ svg {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-faint);
 }
 
 .eyebrow__rule {
   display: inline-block;
-  width: 26px;
-  height: 2px;
+  width: 22px;
+  height: 1.5px;
   flex: 0 0 auto;
   background: var(--accent);
 }
@@ -275,7 +319,7 @@ svg {
   align-items: flex-end;
   justify-content: space-between;
   gap: 28px;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .page-head__copy {
@@ -285,11 +329,11 @@ svg {
 .page-title {
   margin-top: 14px;
   font-family: var(--font-display);
-  font-size: clamp(2.7rem, 5.4vw, 4.55rem);
+  font-size: clamp(2.5rem, 4.7vw, 3.95rem);
   font-weight: 600;
   font-variation-settings: "opsz" 96;
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.038em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -301,10 +345,10 @@ svg {
 }
 
 .page-sub {
-  max-width: 46ch;
+  max-width: 50ch;
   margin-top: 16px;
-  font-size: 1.02rem;
-  line-height: 1.62;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--ink-soft);
 }
 
@@ -313,16 +357,17 @@ svg {
   padding-bottom: 6px;
 }
 
-/* A round, slightly crooked rubber stamp used beside page titles. */
+/* A quiet rubber stamp beside page titles. */
 .paper-stamp {
   display: grid;
   place-items: center;
-  width: 104px;
-  height: 104px;
-  border: 1.5px solid var(--accent);
+  width: 96px;
+  height: 96px;
+  border: 1.5px solid var(--clay);
   border-radius: 50%;
-  color: var(--accent);
-  transform: rotate(7deg);
+  color: var(--clay);
+  background: color-mix(in srgb, var(--clay-soft) 40%, transparent);
+  transform: rotate(5deg);
   position: relative;
   flex: 0 0 auto;
 }
@@ -333,7 +378,7 @@ svg {
   inset: 6px;
   border: 1px dashed currentColor;
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.5;
 }
 
 .paper-stamp__inner {
@@ -342,7 +387,7 @@ svg {
   align-items: center;
   gap: 1px;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.56rem;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.16em;
@@ -351,14 +396,14 @@ svg {
 
 .paper-stamp__inner strong {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-style: italic;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
 }
 
-/* Small square icon buttons used across cards and lists. */
+/* Small icon buttons used across cards and lists. */
 .icon-button {
   display: inline-flex;
   align-items: center;
@@ -366,35 +411,32 @@ svg {
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1.5px solid transparent;
-  border-radius: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px 10px 4px 4px;
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--ink-faint);
   transition:
     transform 0.18s ease,
     background-color 0.18s ease,
     border-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.18s ease;
+    color 0.18s ease;
 }
 
 .icon-button:hover {
   color: var(--ink);
   background: var(--sheet-2);
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 var(--shadow);
-  transform: translate(-1px, -1px);
+  border-color: var(--line-soft);
+  transform: translateY(-1px);
 }
 
 .icon-button:active {
-  transform: translate(1px, 1px);
-  box-shadow: none;
+  transform: translateY(0);
 }
 
 .icon-button--danger:hover {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--ink);
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: transparent;
 }
 
 @keyframes rise-in {
