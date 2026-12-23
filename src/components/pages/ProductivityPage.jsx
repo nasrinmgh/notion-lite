@@ -6,6 +6,7 @@ import {
   ListTodo,
 } from "lucide-react";
 import { PageName } from "../ui/PageName";
+import { BearCatch } from "./BearCatch";
 import "./ProductivityPage.css";
 
 export const ProductivityPage = ({ tasks }) => {
@@ -131,6 +132,8 @@ export const ProductivityPage = ({ tasks }) => {
           );
         })}
       </section>
+
+      <BearCatch completedTasks={completedTasks} totalTasks={totalTasks} />
 
       <div className="ledger-grid">
         {/* Overall progress */}

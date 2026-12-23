@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Bear's catch - a growing baby bear with one fish per completed note
+   ========================================================================== */
+
+.bear-catch {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 4px 24px 4px 4px;
+  box-shadow: 5px 5px 0 var(--shadow);
+  animation: rise-in 0.44s 0.08s cubic-bezier(0.22, 0.78, 0.3, 1) both;
+}
+
+/* Illustration stage ------------------------------------------------------- */
+
+.bear-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: calc(190px + var(--bear-growth, 0) * 10px);
+  padding: 28px 20px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, var(--glow-accent) 0, transparent 12rem),
+    linear-gradient(
+      180deg,
+      var(--butter-soft) 0%,
+      var(--sheet-2) 54%,
+      var(--sky-soft) 100%
+    );
+  border-right: 1.5px solid var(--line-soft);
+  isolation: isolate;
+}
+
+.bear-stage__sun {
+  position: absolute;
+  top: 30px;
+  right: 28px;
+  z-index: 0;
+  width: 96px;
+  height: 96px;
+  background: var(--butter);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.bear-stage__water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 58px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 13px,
+      var(--line-faint) 13px,
+      var(--line-faint) 14px
+    ),
+    var(--sky-soft);
+  border-top: 1.5px solid var(--line-soft);
+}
+
+.bear-stage__badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px 9px 2px 2px;
+  box-shadow: 2px 2px 0 var(--line-soft);
+}
+
+.bear-stage__bear {
+  position: relative;
+  z-index: 2;
+  width: min(100%, calc(132px + var(--bear-growth, 0) * 10px));
+  transition: width 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bear-figure__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Lifelike bear motion ----------------------------------------------------- */
+
+.bear-body-group {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bear-breathe 4.8s ease-in-out infinite;
+}
+
+.bear-head-group {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bear-head-sway 4.8s ease-in-out infinite;
+}
+
+.bear-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bear-shadow-breathe 4.8s ease-in-out infinite;
+}
+
+.bear-ear {
+  transform-box: fill-box;
+}
+
+.bear-ear--left {
+  transform-origin: 80% 85%;
+  animation: bear-ear-left 7.6s ease-in-out infinite;
+}
+
+.bear-ear--right {
+  transform-origin: 20% 85%;
+  animation: bear-ear-right 8.8s ease-in-out 0.9s infinite;
+}
+
+.bear-eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.bear-eye--left {
+  animation: bear-blink 5.6s ease-in-out infinite;
+}
+
+.bear-eye--right {
+  animation: bear-blink 5.6s ease-in-out 0.035s infinite;
+}
+
+.bear-muzzle {
+  transform-box: fill-box;
+  transform-origin: 50% 15%;
+  animation: bear-sniff 4.8s ease-in-out infinite;
+}
+
+.bear-fish {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bear-fish-bob 4.8s ease-in-out infinite;
+}
+
+.bear-fish__tail {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: bear-fish-tail 2.8s ease-in-out infinite;
+}
+
+@keyframes bear-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.014, 1.012);
+  }
+}
+
+@keyframes bear-head-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.3deg);
+  }
+  25% {
+    transform: translateY(-0.7px) rotate(-0.35deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(1.2deg);
+  }
+  75% {
+    transform: translateY(-0.7px) rotate(0.35deg);
+  }
+}
+
+@keyframes bear-shadow-breathe {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: scaleX(1.04);
+    opacity: 0.12;
+  }
+}
+
+@keyframes bear-ear-left {
+  0%,
+  68%,
+  100% {
+    transform: rotate(0deg);
+  }
+  73% {
+    transform: rotate(-7deg);
+  }
+  78% {
+    transform: rotate(2.5deg);
+  }
+  83% {
+    transform: rotate(-1.5deg);
+  }
+  88% {
+    transform: rotate(0.6deg);
+  }
+}
+
+@keyframes bear-ear-right {
+  0%,
+  68%,
+  100% {
+    transform: rotate(0deg);
+  }
+  73% {
+    transform: rotate(7deg);
+  }
+  78% {
+    transform: rotate(-2.5deg);
+  }
+  83% {
+    transform: rotate(1.5deg);
+  }
+  88% {
+    transform: rotate(-0.6deg);
+  }
+}
+
+@keyframes bear-blink {
+  0%,
+  84%,
+  100% {
+    transform: scaleY(1);
+  }
+  87% {
+    transform: scaleY(0.12);
+  }
+  90% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.12);
+  }
+  97% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bear-sniff {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes bear-fish-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.9px) rotate(1deg);
+  }
+}
+
+@keyframes bear-fish-tail {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  62% {
+    transform: rotate(-8deg);
+  }
+  69% {
+    transform: rotate(5deg);
+  }
+  76% {
+    transform: rotate(-4deg);
+  }
+  83% {
+    transform: rotate(2deg);
+  }
+}
+
+/* Copy and pond ------------------------------------------------------------ */
+
+.bear-catch__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 26px 22px;
+}
+
+.bear-catch__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed var(--line-soft);
+}
+
+.bear-catch__head h2 {
+  margin-top: 7px;
+  font-family: var(--font-display);
+  font-size: clamp(1.58rem, 2.5vw, 2rem);
+  font-weight: 600;
+  font-variation-settings: "opsz" 60;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.bear-catch__count {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px 9px 2px 2px;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.bear-catch__copy {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.bear-catch__pond {
+  display: flex;
+  align-items: center;
+  min-height: 136px;
+  margin-top: 16px;
+  padding: 14px;
+  background:
+    radial-gradient(circle at 12% 18%, var(--glow-sage) 0, transparent 8rem),
+    var(--sheet-2);
+  border: 1.5px dashed var(--line-faint);
+  border-radius: 3px 14px 3px 3px;
+}
+
+.bear-catch__pond.is-empty {
+  justify-content: center;
+  text-align: center;
+}
+
+.bear-catch__empty {
+  max-width: 38ch;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.bear-catch__fish-grid {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px 8px;
+  width: 100%;
+  max-height: 272px;
+  padding: 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-faint) transparent;
+}
+
+.fish-token {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 36px;
+  overflow: visible;
+  animation: fish-pop 0.34s cubic-bezier(0.22, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(var(--fish-index, 0) * 24ms);
+}
+
+.fish-token[data-tone="0"] {
+  --fish-body: #83b8ce;
+  --fish-fin: #3e6e86;
+}
+
+.fish-token[data-tone="1"] {
+  --fish-body: #ff8a68;
+  --fish-fin: #e8bd55;
+}
+
+.fish-token[data-tone="2"] {
+  --fish-body: #e8bd55;
+  --fish-fin: #ff7955;
+}
+
+.fish-token[data-tone="3"] {
+  --fish-body: #9dbb96;
+  --fish-fin: #628168;
+}
+
+.fish-token__body,
+.fish-token__tail,
+.fish-token__fin {
+  stroke: #1b2620;
+  stroke-width: 3;
+}
+
+.fish-token__body {
+  fill: var(--fish-body);
+}
+
+.fish-token__tail,
+.fish-token__fin {
+  fill: var(--fish-fin);
+}
+
+.fish-token__tail {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: pond-fish-tail 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--fish-index, 0) * -90ms);
+}
+
+.fish-token__eye {
+  fill: #1b2620;
+}
+
+.fish-token__smile {
+  stroke: #1b2620;
+  stroke-width: 2.4;
+}
+
+.bear-catch__hint {
+  margin-top: 14px;
+  padding-top: 12px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  border-top: 1.5px dashed var(--line-soft);
+}
+
+@keyframes pond-fish-tail {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes fish-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .bear-catch {
+    grid-template-columns: 1fr;
+  }
+
+  .bear-stage {
+    min-height: calc(190px + var(--bear-growth, 0) * 10px);
+    border-right: 0;
+    border-bottom: 1.5px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 560px) {
+  .bear-stage {
+    min-height: calc(182px + var(--bear-growth, 0) * 10px);
+    padding: 22px 14px 0;
+  }
+
+  .bear-stage__sun {
+    top: 22px;
+    right: 18px;
+    width: 76px;
+    height: 76px;
+  }
+
+  .bear-stage__badge {
+    top: 14px;
+    left: 14px;
+  }
+
+  .bear-catch__content {
+    padding: 20px 18px 18px;
+  }
+
+  .bear-catch__head {
+    flex-wrap: wrap;
+  }
+
+  .bear-catch__pond {
+    min-height: 118px;
+    padding: 12px;
+  }
+
+  .fish-token {
+    width: 50px;
+    height: 32px;
+  }
+}

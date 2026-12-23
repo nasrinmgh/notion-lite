@@ -25,6 +25,7 @@ A lightweight, installable notes and tasks app. Create notes with labels, due da
 **Insights**
 
 - Productivity page with totals, overall completion and a task distribution chart
+- A growing baby bear that collects one fish for every completed note
 
 **App experience**
 
